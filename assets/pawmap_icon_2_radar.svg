@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background: Deep Ink #18181B -->
+  <rect width="1024" height="1024" fill="#18181B"/>
+  <!-- Outer Clean White Ring -->
+  <circle cx="512" cy="512" r="320" fill="none" stroke="#FFFFFF" stroke-width="28"/>
+  <!-- Minimalist Crossing Map Lines -->
+  <line x1="250" y1="620" x2="774" y2="390" stroke="#3F3F46" stroke-width="18" stroke-linecap="round"/>
+  <line x1="360" y1="240" x2="660" y2="790" stroke="#3F3F46" stroke-width="18" stroke-linecap="round"/>
+  <!-- Center Location Marker -->
+  <circle cx="512" cy="512" r="142" fill="#FFFFFF"/>
+  <!-- Minimal Paw Print Inside Circle -->
+  <g fill="#18181B">
+    <ellipse cx="458" cy="472" rx="18" ry="23" transform="rotate(-18 458 472)"/>
+    <ellipse cx="494" cy="445" rx="17" ry="22" transform="rotate(-6 494 445)"/>
+    <ellipse cx="531" cy="445" rx="17" ry="22" transform="rotate(6 531 445)"/>
+    <ellipse cx="566" cy="472" rx="18" ry="23" transform="rotate(18 566 472)"/>
+    <path d="M512 486c-30 0-54 22-54 47 0 21 16 33 34 33 9 0 15-4 20-4s11 4 20 4c18 0 34-12 34-33 0-25-24-47-54-47Z"/>
+  </g>
+  <!-- Emerald Accent Dot -->
+  <circle cx="614" cy="408" r="28" fill="#10B981" stroke="#18181B" stroke-width="12"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background: Crisp White #FFFFFF -->
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <!-- Bold Minimalist "P" Monogram -->
+  <path d="M320 230h236c114 0 198 80 198 190s-84 190-198 190H442v184H320V230Zm122 108v164h108c50 0 82-32 82-82s-32-82-82-82H442Z" fill="#18181B"/>
+  <!-- Emerald Location Dot on Lower Right -->
+  <circle cx="662" cy="730" r="64" fill="#10B981"/>
+</svg>

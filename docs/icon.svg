@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background: Deep Ink #18181B -->
+  <rect width="1024" height="1024" fill="#18181B"/>
+  <!-- Map Pin Silhouette -->
+  <path d="M512 200c-138.07 0-250 110.22-250 246.18 0 176.28 214.12 350.03 239.2 370.1a17.16 17.16 0 0 0 21.6 0C547.88 796.21 762 622.46 762 446.18 762 310.22 650.07 200 512 200Z" fill="#FFFFFF"/>
+  <!-- Minimalist Paw Inside Pin -->
+  <g fill="#18181B">
+    <ellipse cx="428" cy="400" rx="28" ry="36" transform="rotate(-18 428 400)"/>
+    <ellipse cx="484" cy="358" rx="26" ry="34" transform="rotate(-6 484 358)"/>
+    <ellipse cx="542" cy="358" rx="26" ry="34" transform="rotate(6 542 358)"/>
+    <ellipse cx="596" cy="400" rx="28" ry="36" transform="rotate(18 596 400)"/>
+    <path d="M512 418c-44 0-80 34-80 72 0 31 24 50 50 50 14 0 22-6 30-6s16 6 30 6c26 0 50-19 50-50 0-38-36-72-80-72Z"/>
+  </g>
+  <!-- Small Emerald Verified Status Dot -->
+  <circle cx="694" cy="272" r="46" fill="#18181B"/>
+  <circle cx="694" cy="272" r="30" fill="#10B981"/>
+</svg>

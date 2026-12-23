@@ -9,6 +9,7 @@ import json
 import re
 import ssl
 import sys
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -85,10 +86,10 @@ LANDMARK_PHOTO_QUERIES = [
     ("彭福公園", "Penfold Park Hong Kong"),
     ("新城市廣場", "New Town Plaza Sha Tin"),
     ("圓方", "Elements Mall Hong Kong"),
-    ("淺水灣", "Repulse Bay Beach Hong Kong"),
-    ("The Pulse", "The Pulse Repulse Bay"),
+    ("淺水灣", "Repulse Bay Hong Kong 2020"),
+    ("The Pulse", "Repulse Bay Beach modern Hong Kong"),
     ("石澳", "Shek O Beach Hong Kong"),
-    ("赤柱後灘", "Stanley Back Beach Hong Kong"),
+    ("赤柱後灘", "Stanley Market Hong Kong"),
     ("白石角", "Pak Shek Kok Promenade"),
     ("觀塘海濱", "Kwun Tong Promenade"),
     ("東薈城", "Citygate Outlets Tung Chung"),
@@ -108,6 +109,27 @@ LANDMARK_PHOTO_QUERIES = [
     ("愉景灣", "Discovery Bay Hong Kong"),
     ("西貢海旁", "Sai Kung Waterfront Hong Kong"),
     ("清水灣", "Clear Water Bay Country Park"),
+    ("太平道", "Mong Kok Hong Kong street"),
+    ("大南街", "Sham Shui Po Hong Kong"),
+    ("星街", "Wan Chai Hong Kong street"),
+    ("堅尼地城", "Kennedy Town Waterfront Hong Kong"),
+    ("西營盤", "Sai Ying Pun Hong Kong"),
+    ("銅鑼灣", "Causeway Bay Hong Kong"),
+    ("北角匯", "North Point Waterfront Hong Kong"),
+    ("太古", "Taikoo Shing Hong Kong"),
+    ("鯉景灣", "Sai Wan Ho Hong Kong"),
+    ("黃竹坑", "Wong Chuk Hang Hong Kong"),
+    ("尖沙咀", "Tsim Sha Tsui Promenade Hong Kong"),
+    ("奧海城", "Olympian City Hong Kong"),
+    ("荷里活廣場", "Plaza Hollywood Diamond Hill"),
+    ("新都會廣場", "Kwai Fong Metroplaza Hong Kong"),
+    ("青衣城", "Tsing Yi Promenade Hong Kong"),
+    ("圍方", "Tai Wai Hong Kong"),
+    ("將軍澳", "Tseung Kwan O Promenade Hong Kong"),
+    ("元朗", "Yuen Long Hong Kong"),
+    ("上水", "Sheung Shui Hong Kong"),
+    ("屯門", "Tuen Mun Park Hong Kong"),
+    ("科學園", "Hong Kong Science Park"),
 ]
 
 
@@ -137,7 +159,7 @@ def fetch_commons_photo(search_query):
             "generator": "search",
             "gsrsearch": f"filetype:bitmap {search_query}",
             "gsrnamespace": "6",
-            "gsrlimit": "3",
+            "gsrlimit": "6",
             "prop": "imageinfo",
             "iiprop": "url|mime",
             "iiurlwidth": "720",
@@ -145,12 +167,26 @@ def fetch_commons_photo(search_query):
         }
     )
     url = f"{COMMONS_API}?{params}"
-    req = urllib.request.Request(url, headers={"User-Agent": "PawMapHK/1.0 (Hong Kong Pet Friendly Map)"})
     ctx = ssl.create_default_context()
-    with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    data = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "PawMapHK/1.1 (Hong Kong Pet Friendly Map)"})
+            with urllib.request.urlopen(req, timeout=12, context=ctx) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 2:
+                time.sleep(3.5 * (attempt + 1))
+                continue
+            raise
+
     pages = (data.get("query") or {}).get("pages") or {}
+    skip_words = ("190", "191", "192", "193", "194", "195", "196", "197", "old", "historical", "vintage", "map", "plan")
     for page in pages.values():
+        title = (page.get("title") or "").lower()
+        if any(w in title for w in skip_words):
+            continue
         infos = page.get("imageinfo") or []
         if not infos:
             continue
@@ -181,9 +217,11 @@ def main():
 
     print("Cuisine breakdown:", json.dumps(cuisine_counts, ensure_ascii=False))
 
-    # 2. Fetch Wikimedia Commons photos for major HK landmarks/malls/parks
+    # 2. Fetch Wikimedia Commons photos for major HK landmarks/malls/parks (polite pacing)
     keyword_photos = {}
-    for kw, query in LANDMARK_PHOTO_QUERIES:
+    for idx, (kw, query) in enumerate(LANDMARK_PHOTO_QUERIES):
+        if idx > 0:
+            time.sleep(1.1)
         try:
             ph = fetch_commons_photo(query)
             if ph:
@@ -194,8 +232,9 @@ def main():
 
     matched_places = 0
     for p in places:
-        existing_photos = p.get("photos") or []
-        name_combo = f"{p.get('name', '')} {p.get('nameEn', '')} {p.get('address', '')}"
+        # Remove old wm-* entries so updated modern photos replace historical ones
+        existing_photos = [ep for ep in (p.get("photos") or []) if not str(ep.get("id", "")).startswith("wm-")]
+        name_combo = f"{p.get('name', '')} {p.get('nameEn', '')} {p.get('address', '')} {p.get('district', '')}"
         for kw, ph in keyword_photos.items():
             if kw.lower() in name_combo.lower():
                 if not any(ep.get("id") == ph["id"] for ep in existing_photos):

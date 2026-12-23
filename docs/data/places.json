@@ -34,8 +34,8 @@
     "cuisine": "",
     "photos": [
       {
-        "id": "wm-99213100",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-74886861",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "The Mills Tsuen Wan Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -78,8 +78,8 @@
     "cuisine": "",
     "photos": [
       {
-        "id": "wm-64235238",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Stanley_Plaza_1st_Floor.jpg/960px-Stanley_Plaza_1st_Floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-38313610",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Stanley_Plaza-2.JPG/960px-Stanley_Plaza-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "Stanley Plaza Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -154,8 +154,8 @@
     "cuisine": "",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -195,15 +195,7 @@
     ],
     "reportsCount": 26,
     "cuisine": "",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "curated-mall-006",
@@ -303,15 +295,7 @@
     ],
     "reportsCount": 24,
     "cuisine": "",
-    "photos": [
-      {
-        "id": "wm-2839831",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_ElementsEnterance_20071001.jpg/960px-HK_ElementsEnterance_20071001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "Elements Mall Hong Kong（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "curated-mall-009",
@@ -478,7 +462,15 @@
     ],
     "reportsCount": 17,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-107498294",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg/960px-HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Taikoo Shing Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-mall-014",
@@ -511,7 +503,15 @@
     ],
     "reportsCount": 21,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-50208504",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Auberge_Discovery_Bay_Hong_Kong.jpg/960px-Auberge_Discovery_Bay_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Discovery Bay Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-cafe-001",
@@ -548,8 +548,8 @@
     "cuisine": "西餐 / 多國菜",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -589,8 +589,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-99213100",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-74886861",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "The Mills Tsuen Wan Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -730,8 +730,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-64235238",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Stanley_Plaza_1st_Floor.jpg/960px-Stanley_Plaza_1st_Floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-38313610",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Stanley_Plaza-2.JPG/960px-Stanley_Plaza-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "Stanley Plaza Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -838,8 +838,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -978,8 +978,8 @@
     "cuisine": "",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -1020,8 +1020,8 @@
     "cuisine": "",
     "photos": [
       {
-        "id": "wm-21226273",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/HK_Admiralty_Tamar_Park_view_Chinese_People%27s_Liberation_Army_Forces_Hong_Kong_Building_CPLAFHK_Sept-2012.JPG/960px-HK_Admiralty_Tamar_Park_view_Chinese_People%27s_Liberation_Army_Forces_Hong_Kong_Building_CPLAFHK_Sept-2012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-37818959",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/2014_Hong_Kong_class_boycott_campaign_20140925.jpg/960px-2014_Hong_Kong_class_boycott_campaign_20140925.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "Tamar Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -1161,7 +1161,15 @@
     ],
     "reportsCount": 29,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-113582435",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Clear_Water_Bay_and_nearby_landfill.jpg/960px-Clear_Water_Bay_and_nearby_landfill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Clear Water Bay Country Park（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-vet-001",
@@ -1656,7 +1664,15 @@
     ],
     "reportsCount": 29,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-118976846",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg/960px-HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "North Point Waterfront Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-010",
@@ -1689,7 +1705,15 @@
     ],
     "reportsCount": 13,
     "cuisine": "西餐 / 多國菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-107498294",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg/960px-HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Taikoo Shing Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-011",
@@ -1721,7 +1745,15 @@
     ],
     "reportsCount": 10,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-107498294",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg/960px-HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Taikoo Shing Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-012",
@@ -1790,9 +1822,9 @@
     "cuisine": "",
     "photos": [
       {
-        "id": "wm-12435041",
-        "dataUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hong_Kong_Repulse_Bay_in_1930s.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "caption": "Repulse Bay Beach Hong Kong（Wikimedia Commons）",
+        "id": "wm-93910783",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg/960px-By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Repulse Bay Hong Kong 2020（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
       }
@@ -1831,9 +1863,9 @@
     "cuisine": "西餐 / 多國菜",
     "photos": [
       {
-        "id": "wm-12435041",
-        "dataUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hong_Kong_Repulse_Bay_in_1930s.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "caption": "Repulse Bay Beach Hong Kong（Wikimedia Commons）",
+        "id": "wm-93910783",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg/960px-By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Repulse Bay Hong Kong 2020（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
       }
@@ -1872,9 +1904,9 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-12435041",
-        "dataUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hong_Kong_Repulse_Bay_in_1930s.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "caption": "Repulse Bay Beach Hong Kong（Wikimedia Commons）",
+        "id": "wm-93910783",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg/960px-By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Repulse Bay Hong Kong 2020（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
       }
@@ -1911,7 +1943,15 @@
     ],
     "reportsCount": 19,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-017",
@@ -1943,7 +1983,15 @@
     ],
     "reportsCount": 11,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-018",
@@ -1976,7 +2024,15 @@
     ],
     "reportsCount": 20,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-29372808",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg/960px-Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Olympian City Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-019",
@@ -2270,7 +2326,15 @@
     ],
     "reportsCount": 11,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-97586606",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/HK_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E8%8D%B7%E9%87%8C%E6%B4%BB%E5%BB%A3%E5%A0%B4_Plaza_Hollywood_%E5%95%86%E5%A0%B4_mall_shop_December_2020_SS2_204.jpg/960px-HK_%E9%91%BD%E7%9F%B3%E5%B1%B1_Diamond_Hill_%E8%8D%B7%E9%87%8C%E6%B4%BB%E5%BB%A3%E5%A0%B4_Plaza_Hollywood_%E5%95%86%E5%A0%B4_mall_shop_December_2020_SS2_204.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Plaza Hollywood Diamond Hill（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-028",
@@ -2957,7 +3021,15 @@
     ],
     "reportsCount": 11,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-178935178",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg/960px-HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Sheung Shui Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-049",
@@ -3451,7 +3523,15 @@
     ],
     "reportsCount": 14,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-129491185",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg/960px-36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Yung Shue Wan Lamma Island（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-064",
@@ -3517,7 +3597,15 @@
     ],
     "reportsCount": 16,
     "cuisine": "西餐 / 多國菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-50208504",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Auberge_Discovery_Bay_Hong_Kong.jpg/960px-Auberge_Discovery_Bay_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Discovery Bay Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "curated-18d-066",
@@ -4540,15 +4628,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "日韓料理",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2298802269",
@@ -6618,15 +6698,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2211809896",
@@ -7016,7 +7088,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-178935178",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg/960px-HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Sheung Shui Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2294809183",
@@ -7226,7 +7306,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-178935178",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg/960px-HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Sheung Shui Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3194000845",
@@ -8186,7 +8274,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2212824304",
@@ -8366,7 +8462,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2215802644",
@@ -8396,7 +8500,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "西餐 / 多國菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2252806601",
@@ -8816,15 +8928,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2212818235",
@@ -8884,7 +8988,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-107498294",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg/960px-HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Taikoo Shing Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2212821961",
@@ -10144,7 +10256,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-129491185",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg/960px-36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Yung Shue Wan Lamma Island（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3112810220",
@@ -10354,7 +10474,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3195801713",
@@ -10444,7 +10572,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-29372808",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg/960px-Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Olympian City Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3161807811",
@@ -10626,8 +10762,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -11202,15 +11338,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-3112801417",
@@ -11482,8 +11610,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -11820,8 +11948,8 @@
     "cuisine": "西餐 / 多國菜",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -12698,8 +12826,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-64235238",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Stanley_Plaza_1st_Floor.jpg/960px-Stanley_Plaza_1st_Floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-38313610",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Stanley_Plaza-2.JPG/960px-Stanley_Plaza-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "Stanley Plaza Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -13244,7 +13372,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-129491185",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg/960px-36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Yung Shue Wan Lamma Island（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2263807701",
@@ -13486,8 +13622,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-99213100",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-74886861",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "The Mills Tsuen Wan Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -13524,8 +13660,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -13562,8 +13698,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -13660,8 +13796,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -13696,15 +13832,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "中菜 / 港式",
-    "photos": [
-      {
-        "id": "wm-2839831",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_ElementsEnterance_20071001.jpg/960px-HK_ElementsEnterance_20071001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "Elements Mall Hong Kong（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2293804835",
@@ -14394,15 +14522,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-3111161413",
@@ -14704,8 +14824,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -15130,7 +15250,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-107498294",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg/960px-HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Taikoo Shing Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3193802156",
@@ -15222,8 +15350,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-99213100",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-74886861",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "The Mills Tsuen Wan Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -15890,8 +16018,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -15928,8 +16056,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -16174,7 +16302,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "西餐 / 多國菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3161809297",
@@ -16266,8 +16402,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -16392,15 +16528,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-3112810558",
@@ -16790,7 +16918,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "西餐 / 多國菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-118976846",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg/960px-HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "North Point Waterfront Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2297802402",
@@ -16852,8 +16988,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -18178,15 +18314,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-2839831",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_ElementsEnterance_20071001.jpg/960px-HK_ElementsEnterance_20071001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "Elements Mall Hong Kong（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2261823798",
@@ -18728,8 +18856,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -19036,8 +19164,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -19224,8 +19352,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-99213100",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-74886861",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "The Mills Tsuen Wan Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -19260,15 +19388,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-2839831",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_ElementsEnterance_20071001.jpg/960px-HK_ElementsEnterance_20071001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "Elements Mall Hong Kong（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2291000925",
@@ -19630,8 +19750,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-99213100",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-74886861",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "The Mills Tsuen Wan Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -19816,7 +19936,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-129491185",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg/960px-36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Yung Shue Wan Lamma Island（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2212815324",
@@ -19998,8 +20126,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -20064,7 +20192,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-107498294",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg/960px-HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Taikoo Shing Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2298804627",
@@ -20396,9 +20532,9 @@
     "cuisine": "西餐 / 多國菜",
     "photos": [
       {
-        "id": "wm-12435041",
-        "dataUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hong_Kong_Repulse_Bay_in_1930s.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "caption": "Repulse Bay Beach Hong Kong（Wikimedia Commons）",
+        "id": "wm-93910783",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg/960px-By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Repulse Bay Hong Kong 2020（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
       }
@@ -20432,7 +20568,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-118976846",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg/960px-HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "North Point Waterfront Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3191801432",
@@ -20612,7 +20756,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "西餐 / 多國菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-129491185",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg/960px-36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Yung Shue Wan Lamma Island（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2212818138",
@@ -20702,15 +20854,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-2839831",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_ElementsEnterance_20071001.jpg/960px-HK_ElementsEnterance_20071001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "Elements Mall Hong Kong（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2252809257",
@@ -20862,8 +21006,8 @@
     "cuisine": "中菜 / 港式",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -21078,7 +21222,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3194803299",
@@ -21288,7 +21440,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2211803700",
@@ -21348,7 +21508,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-178935178",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg/960px-HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Sheung Shui Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2218819489",
@@ -21918,7 +22086,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "中菜 / 港式",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-29372808",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg/960px-Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Olympian City Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2262811248",
@@ -22698,7 +22874,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "西餐 / 多國菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3192802797",
@@ -23178,7 +23362,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-29372808",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg/960px-Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Olympian City Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3191801247",
@@ -23268,7 +23460,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-118976846",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg/960px-HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "North Point Waterfront Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2251810722",
@@ -23358,15 +23558,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-3193800910",
@@ -23516,7 +23708,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-50208504",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Auberge_Discovery_Bay_Hong_Kong.jpg/960px-Auberge_Discovery_Bay_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Discovery Bay Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3112806050",
@@ -23666,7 +23866,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-129491185",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg/960px-36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Yung Shue Wan Lamma Island（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2297801001",
@@ -23968,8 +24176,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -24094,15 +24302,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-3112809998",
@@ -24822,7 +25022,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "東南亞菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-50208504",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Auberge_Discovery_Bay_Hong_Kong.jpg/960px-Auberge_Discovery_Bay_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Discovery Bay Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3195800899",
@@ -24972,7 +25180,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "西餐 / 多國菜",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-50208504",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Auberge_Discovery_Bay_Hong_Kong.jpg/960px-Auberge_Discovery_Bay_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Discovery Bay Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2295804121",
@@ -25304,8 +25520,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -25430,15 +25646,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-2839831",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_ElementsEnterance_20071001.jpg/960px-HK_ElementsEnterance_20071001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "Elements Mall Hong Kong（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2294811348",
@@ -25528,7 +25736,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2212820898",
@@ -26008,7 +26224,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-118976846",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg/960px-HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "North Point Waterfront Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2292808335",
@@ -26398,7 +26622,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-107498294",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg/960px-HK_QB_%E9%B0%82%E9%AD%9A%E6%B6%8C_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E9%81%93_Taikoo_Shing_Road_Park_pink_flowers_July_2021_S64.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Taikoo Shing Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3198802285",
@@ -26758,7 +26990,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-29372808",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg/960px-Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Olympian City Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2297804772",
@@ -26788,15 +27028,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "咖啡 / Cafe",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2297808419",
@@ -27038,8 +27270,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -27256,9 +27488,9 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-12435041",
-        "dataUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hong_Kong_Repulse_Bay_in_1930s.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "caption": "Repulse Bay Beach Hong Kong（Wikimedia Commons）",
+        "id": "wm-93910783",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg/960px-By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Repulse Bay Hong Kong 2020（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
       }
@@ -27292,7 +27524,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-118976846",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg/960px-HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "North Point Waterfront Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2217800712",
@@ -27834,9 +28074,9 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-12435041",
-        "dataUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hong_Kong_Repulse_Bay_in_1930s.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "caption": "Repulse Bay Beach Hong Kong（Wikimedia Commons）",
+        "id": "wm-93910783",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg/960px-By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Repulse Bay Hong Kong 2020（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
       }
@@ -27990,7 +28230,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-175360689",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Building_repair_Wong_Chuk_Hang_hk_01.jpg/960px-Building_repair_Wong_Chuk_Hang_hk_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Wong Chuk Hang Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3118808650",
@@ -28052,8 +28300,8 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-64235238",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Stanley_Plaza_1st_Floor.jpg/960px-Stanley_Plaza_1st_Floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-38313610",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Stanley_Plaza-2.JPG/960px-Stanley_Plaza-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "Stanley Plaza Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -28178,7 +28426,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-118976846",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg/960px-HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "North Point Waterfront Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-3118801084",
@@ -28298,15 +28554,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-2839831",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_ElementsEnterance_20071001.jpg/960px-HK_ElementsEnterance_20071001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "Elements Mall Hong Kong（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-3117801801",
@@ -28488,8 +28736,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -28556,8 +28804,8 @@
     "cuisine": "西餐 / 多國菜",
     "photos": [
       {
-        "id": "wm-64235238",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Stanley_Plaza_1st_Floor.jpg/960px-Stanley_Plaza_1st_Floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-38313610",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Stanley_Plaza-2.JPG/960px-Stanley_Plaza-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "Stanley Plaza Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -29102,15 +29350,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-3151803250",
@@ -29742,9 +29982,9 @@
     "cuisine": "咖啡 / Cafe",
     "photos": [
       {
-        "id": "wm-12435041",
-        "dataUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hong_Kong_Repulse_Bay_in_1930s.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "caption": "Repulse Bay Beach Hong Kong（Wikimedia Commons）",
+        "id": "wm-93910783",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg/960px-By_the_skin_of_my_yellow_country_teeth_%286995875337%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Repulse Bay Hong Kong 2020（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
       }
@@ -29808,7 +30048,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "咖啡 / Cafe",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-50208504",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Auberge_Discovery_Bay_Hong_Kong.jpg/960px-Auberge_Discovery_Bay_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Discovery Bay Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2212809398",
@@ -30830,8 +31078,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-99213100",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-74886861",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "The Mills Tsuen Wan Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -31196,15 +31444,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2261806582",
@@ -31474,15 +31714,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-3192801998",
@@ -31752,15 +31984,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-2839831",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/HK_ElementsEnterance_20071001.jpg/960px-HK_ElementsEnterance_20071001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "Elements Mall Hong Kong（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2298807316",
@@ -31942,8 +32166,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-123374060",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_mall_shop_September_2022_Px3_361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-90477635",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg/960px-HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_K11_MUSEA_basement_mall_escalators_May_2020_SS2_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "K11 Musea Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -32038,7 +32262,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "日韓料理",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-118976846",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg/960px-HK_NP_%E5%8C%97%E8%A7%92_North_Point_%E7%B3%96%E6%B0%B4%E9%81%93_Tong_Shui_Street_%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Waterfront_Promenade_night_blue_sky_view_June_2022_Px3_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "North Point Waterfront Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2261815599",
@@ -33058,7 +33290,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "日韓料理",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-29372808",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg/960px-Food_Republic%2C_Olympian_City_%28Hong_Kong%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Olympian City Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "fehd-2294808241",
@@ -33150,8 +33390,8 @@
     "cuisine": "西餐 / 多國菜",
     "photos": [
       {
-        "id": "wm-99213100",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_January_2021_SS2_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-74886861",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg/960px-HK_%E8%8D%83%E7%81%A3_Tsuen_Wan_%E7%99%BD%E7%94%B0%E5%A3%A9%E8%A1%97_45_Pak_Tin_Par_Street_%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0_The_Mills_mall_December_2018_SSG_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "The Mills Tsuen Wan Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -33188,8 +33428,8 @@
     "cuisine": "其他食肆",
     "photos": [
       {
-        "id": "wm-120722406",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/HK_YTM_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_West_Kowloon_Cultural_District_M%2B_Plus_Museum_%E5%A4%A9%E5%8F%B0%E8%8A%B1%E5%9C%92_roof_garden_view_WKCD_Art_Park_July_2022_Px3_06_sunset_HKPM_Hong_Kong_Palace_Museum.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "id": "wm-129768602",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg/960px-HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_West_Kowloon_Cultural_District_HKPM_Hong_Kong_Palace_Museum_March_2023_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "caption": "West Kowloon Art Park Hong Kong（Wikimedia Commons）",
         "author": "Wikimedia Commons",
         "createdAt": "實景參考"
@@ -33404,15 +33644,7 @@
     ],
     "reportsCount": 1,
     "cuisine": "其他食肆",
-    "photos": [
-      {
-        "id": "wm-163269852",
-        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg/960px-HK_STD_Sha_Tin_New_Town_Plaza_shopping_mall_April_2025_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "caption": "New Town Plaza Sha Tin（Wikimedia Commons）",
-        "author": "Wikimedia Commons",
-        "createdAt": "實景參考"
-      }
-    ]
+    "photos": []
   },
   {
     "id": "fehd-2297811066",
@@ -33657,7 +33889,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-28186295",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hong_Kong_Park_44.jpg/960px-Hong_Kong_Park_44.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Kowloon Tsai Park（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "lcsd-dgpg-001",
@@ -33726,7 +33966,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-178935178",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg/960px-HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Sheung Shui Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "lcsd-dgpg-003",
@@ -34349,7 +34597,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-178935178",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg/960px-HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Sheung Shui Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "lcsd-dgpg-021",
@@ -36492,7 +36748,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-129491185",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg/960px-36_Yung_Shue_Wan_Main_Street%2C_Lamma_Island_%282023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Yung Shue Wan Lamma Island（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "lcsd-ipfp-033",
@@ -36908,7 +37172,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-178935178",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg/960px-HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Sheung Shui Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "lcsd-ipfp-047",
@@ -38348,7 +38620,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-99618169",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Hong_Kong_Alliance_stall_in_Victoria_park_20210206.png/960px-Hong_Kong_Alliance_stall_in_Victoria_park_20210206.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Victoria Park Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "lcsd-ipfp-098",
@@ -40627,7 +40907,15 @@
     ],
     "reportsCount": 1,
     "cuisine": "",
-    "photos": []
+    "photos": [
+      {
+        "id": "wm-178935178",
+        "dataUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg/960px-HK_%E4%B8%8A%E6%B0%B4_Sheung_Shui_footbridge_HKLC_banners_%E9%A6%99%E6%B8%AF%E7%AB%8B%E6%B3%95%E6%9C%83%E9%81%B8%E8%88%89_Hong_Kong_Legislative_Council_election_November_2025_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "caption": "Sheung Shui Hong Kong（Wikimedia Commons）",
+        "author": "Wikimedia Commons",
+        "createdAt": "實景參考"
+      }
+    ]
   },
   {
     "id": "osm-n5964190368",

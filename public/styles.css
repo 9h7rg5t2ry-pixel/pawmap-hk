@@ -251,6 +251,18 @@ html, body {
   fill: currentColor;
 }
 
+.auth-btn {
+  gap: 6px;
+}
+
+.auth-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
 /* Filter Bar */
 .filters-bar {
   display: flex;

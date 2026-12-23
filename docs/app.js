@@ -59,6 +59,19 @@
     activePlaceId: null,
     gpsWatchId: null,
     gpsCenteredOnce: false,
+    user: null,
+  };
+
+  let fbAuth = null;
+  let fbDb = null;
+
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyDODfZaAH1m16Gf7cfieDoev0W1vw51AsA",
+    authDomain: "pawmap-hk.firebaseapp.com",
+    projectId: "pawmap-hk",
+    storageBucket: "pawmap-hk.firebasestorage.app",
+    messagingSenderId: "701705303218",
+    appId: "1:701705303218:web:8dad613a31d63926a805ab",
   };
 
   let map = null;
@@ -79,6 +92,7 @@
   const submitMenuForm = document.getElementById("submitMenuForm");
   const openContactBtn = document.getElementById("openContactBtn");
   const copyEmailBtn = document.getElementById("copyEmailBtn");
+  const authBtn = document.getElementById("authBtn");
   const searchAreaBtn = document.getElementById("searchAreaBtn");
   const clearAreaBtn = document.getElementById("clearAreaBtn");
   const districtSelect = document.getElementById("districtSelect");
@@ -230,8 +244,91 @@
   }
 
   function saveFavorites() {
-    localStorage.setItem("pawmap_hk_favs", JSON.stringify([...state.favorites]));
+    const arr = [...state.favorites];
+    localStorage.setItem("pawmap_hk_favs", JSON.stringify(arr));
     favCountEl.textContent = state.favorites.size;
+    if (fbDb && state.user) {
+      fbDb
+        .collection("users")
+        .doc(state.user.uid)
+        .set(
+          {
+            favorites: arr,
+            email: state.user.email || "",
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          },
+          { merge: true }
+        )
+        .catch(() => {
+          // Silently ignore sync errors so offline/local favorites still work
+        });
+    }
+  }
+
+  function renderAuthButton() {
+    if (!authBtn) return;
+    if (state.user) {
+      const display = state.user.displayName ? state.user.displayName.split(" ")[0] : "已登入";
+      const avatar = state.user.photoURL
+        ? `<img class="auth-avatar" src="${escapeHtml(state.user.photoURL)}" alt="" referrerpolicy="no-referrer" />`
+        : "";
+      authBtn.innerHTML = `${avatar}<span class="action-label">${escapeHtml(display)} · 登出</span>`;
+      authBtn.title = `已登入 ${state.user.email || ""}（點擊登出，收藏已同步雲端）`;
+    } else {
+      authBtn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span class="action-label">Google 登入</span>
+      `;
+      authBtn.title = "選用：Google 登入以跨裝置同步收藏";
+    }
+  }
+
+  async function syncFavoritesFromCloud(user) {
+    if (!fbDb || !user) return;
+    try {
+      const docRef = fbDb.collection("users").doc(user.uid);
+      const snap = await docRef.get();
+      const cloudFavs = snap.exists && Array.isArray(snap.data().favorites) ? snap.data().favorites : [];
+      const merged = new Set([...state.favorites, ...cloudFavs]);
+      state.favorites = merged;
+      localStorage.setItem("pawmap_hk_favs", JSON.stringify([...merged]));
+      favCountEl.textContent = merged.size;
+      await docRef.set(
+        {
+          favorites: [...merged],
+          email: user.email || "",
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        },
+        { merge: true }
+      );
+      render();
+      showToast(`已同步雲端收藏（共 ${merged.size} 個地點）`);
+    } catch {
+      showToast("已登入，但雲端收藏同步暫時未能連線");
+    }
+  }
+
+  function initFirebase() {
+    if (typeof window.firebase === "undefined") return;
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      fbAuth = firebase.auth();
+      fbDb = firebase.firestore();
+      fbAuth.onAuthStateChanged((user) => {
+        state.user = user || null;
+        renderAuthButton();
+        if (user) {
+          syncFavoritesFromCloud(user);
+        }
+      });
+    } catch {
+      // Optional auth: fail silently so the app always works without login
+    }
   }
 
   function toggleFavorite(placeId, e) {
@@ -1437,6 +1534,28 @@
       });
     }
 
+    if (authBtn) {
+      authBtn.addEventListener("click", async () => {
+        if (!fbAuth) {
+          showToast("Google 登入模組載入中，請稍後再試");
+          return;
+        }
+        if (state.user) {
+          await fbAuth.signOut();
+          showToast("已登出，收藏仍保留喺本機");
+        } else {
+          try {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            await fbAuth.signInWithPopup(provider);
+          } catch (err) {
+            if (err && err.code !== "auth/popup-closed-by-user") {
+              showToast("未能完成 Google 登入，請稍後再試");
+            }
+          }
+        }
+      });
+    }
+
     if (searchAreaBtn) {
       searchAreaBtn.addEventListener("click", () => {
         if (!map) return;
@@ -1607,6 +1726,8 @@
 
   initMap();
   saveFavorites();
+  renderAuthButton();
+  initFirebase();
   bindEvents();
   if (window.innerWidth <= 860) {
     setMobileView("list");

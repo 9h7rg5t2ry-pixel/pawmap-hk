@@ -455,6 +455,27 @@ html, body {
   margin-bottom: 4px;
 }
 
+.card-main-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.card-main-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border-light);
+  flex-shrink: 0;
+  background: var(--surface-subtle);
+}
+
 .card-title {
   margin: 0;
   font-size: 14.5px;

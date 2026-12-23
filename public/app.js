@@ -44,6 +44,7 @@
     region: "all",
     district: "all",
     category: "all",
+    cuisine: "all",
     rules: new Set(),
     openNowOnly: false,
     verifiedOnly: false,
@@ -74,6 +75,7 @@
   const searchAreaBtn = document.getElementById("searchAreaBtn");
   const clearAreaBtn = document.getElementById("clearAreaBtn");
   const districtSelect = document.getElementById("districtSelect");
+  const cuisineSelect = document.getElementById("cuisineSelect");
   const sortToggleBtn = document.getElementById("sortToggleBtn");
   const sortLabel = document.getElementById("sortLabel");
   const searchInput = document.getElementById("searchInput");
@@ -341,6 +343,26 @@
     districtSelect.classList.toggle("is-filtered", state.district !== "all");
   }
 
+  function populateCuisineSelect() {
+    if (!cuisineSelect) return;
+    const order = ["咖啡 / Cafe", "西餐 / 多國菜", "中菜 / 港式", "日韓料理", "東南亞菜", "其他食肆"];
+    const counts = {};
+    state.places.forEach((p) => {
+      if (p.category === "餐廳 / Cafe" && p.cuisine) {
+        counts[p.cuisine] = (counts[p.cuisine] || 0) + 1;
+      }
+    });
+    let html = `<option value="all">全部菜式</option>`;
+    order.forEach((c) => {
+      if (counts[c]) {
+        html += `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${counts[c]})</option>`;
+      }
+    });
+    cuisineSelect.innerHTML = html;
+    cuisineSelect.value = state.cuisine;
+    cuisineSelect.classList.toggle("is-filtered", state.cuisine !== "all");
+  }
+
   function getFilteredPlaces() {
     const q = state.search.trim().toLowerCase();
     const list = state.places
@@ -356,6 +378,7 @@
         if (state.region !== "all" && p.region !== state.region) return false;
         if (state.district !== "all" && p.district !== state.district) return false;
         if (state.category !== "all" && p.category !== state.category) return false;
+        if (state.cuisine !== "all" && p.cuisine !== state.cuisine) return false;
         if (state.verifiedOnly && p.status !== "verified") return false;
         if (state.favoritesOnly && !state.favorites.has(p.id)) return false;
         if (state.openNowOnly && p._openNow !== true) return false;
@@ -443,27 +466,34 @@
             : p._openNow === false
               ? `<span class="open-text-closed">休息中</span>`
               : "";
+        const catDisplay = p.cuisine ? `${p.category} · ${p.cuisine}` : p.category;
+        const firstPhoto = Array.isArray(p.photos) && p.photos.length > 0 ? p.photos[0].dataUrl : "";
 
         return `
           <article class="place-card" data-id="${escapeHtml(p.id)}">
-            <div class="card-top">
-              <h3 class="card-title">${escapeHtml(p.name)}</h3>
-              <button
-                class="fav-btn ${isFav ? "saved" : ""}"
-                type="button"
-                data-fav-id="${escapeHtml(p.id)}"
-                aria-label="${isFav ? "取消收藏" : "加入收藏"}"
-              >${isFav ? ICONS.bookmarkFilled : ICONS.bookmark}</button>
+            <div class="card-main-row">
+              <div class="card-main-body">
+                <div class="card-top">
+                  <h3 class="card-title">${escapeHtml(p.name)}</h3>
+                  <button
+                    class="fav-btn ${isFav ? "saved" : ""}"
+                    type="button"
+                    data-fav-id="${escapeHtml(p.id)}"
+                    aria-label="${isFav ? "取消收藏" : "加入收藏"}"
+                  >${isFav ? ICONS.bookmarkFilled : ICONS.bookmark}</button>
+                </div>
+                <div class="card-meta-row">
+                  <span class="card-location">${escapeHtml(p.district)} · ${escapeHtml(catDisplay)}${distHtml}</span>
+                  <span class="status-inline">
+                    <i class="dot ${status.dotCls}"></i>
+                    <span>${openHtml || status.label} · ${escapeHtml(shortDate)}</span>
+                  </span>
+                </div>
+                <div class="rules-row">${rulesHtml}</div>
+                <p class="card-note">${escapeHtml(p.ruleNote)}</p>
+              </div>
+              ${firstPhoto ? `<img class="card-thumb" src="${escapeHtml(firstPhoto)}" alt="${escapeHtml(p.name)}" loading="lazy" />` : ""}
             </div>
-            <div class="card-meta-row">
-              <span class="card-location">${escapeHtml(p.district)} · ${escapeHtml(p.category)}${distHtml}</span>
-              <span class="status-inline">
-                <i class="dot ${status.dotCls}"></i>
-                <span>${openHtml || status.label} · ${escapeHtml(shortDate)}</span>
-              </span>
-            </div>
-            <div class="rules-row">${rulesHtml}</div>
-            <p class="card-note">${escapeHtml(p.ruleNote)}</p>
             <div class="card-footer">
               ${p.mtr ? `<span class="card-mtr">${ICONS.transit}<span>${escapeHtml(p.mtr)}</span></span>` : `<span>${escapeHtml(p.price || p.hours || "")}</span>`}
               ${p.source ? `<span class="source-tag">${escapeHtml(p.source)}</span>` : ""}
@@ -565,6 +595,9 @@
         : null;
     const telHref = p.phone ? `tel:${String(p.phone).replace(/[^\d+]/g, "")}` : "";
     const shareUrl = `${window.location.origin}${window.location.pathname}?place=${encodeURIComponent(p.id)}`;
+    const googlePhotosUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${p.name} ${p.district} 香港`)}`;
+    const openRiceUrl = `https://www.openrice.com/zh/hongkong/restaurants?what=${encodeURIComponent(p.name)}`;
+    const catDetail = p.cuisine ? `${p.category} · ${p.cuisine}` : p.category;
 
     // Find other places in the same building / within 55m
     const nearbySameBuilding = state.places
@@ -609,7 +642,7 @@
           </span>
           ${openNow === true ? `<span class="detail-sep">·</span><span class="open-text-open">目前開放 / 營業中</span>` : openNow === false ? `<span class="detail-sep">·</span><span class="open-text-closed">目前休息</span>` : ""}
           <span class="detail-sep">·</span>
-          <span>${escapeHtml(p.category)}</span>
+          <span>${escapeHtml(catDetail)}</span>
           ${distKm != null ? `<span class="detail-sep">·</span><span class="distance-tag">距離 ${formatDistance(distKm)}</span>` : ""}
           ${p.source ? `<span class="source-tag">${escapeHtml(p.source)}</span>` : ""}
         </div>
@@ -650,6 +683,28 @@
           ${ICONS.share}
           <span>分享</span>
         </button>
+        <a
+          class="btn btn-outline"
+          href="${googlePhotosUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Google 睇環境相</span>
+          ${ICONS.external}
+        </a>
+        ${
+          p.category === "餐廳 / Cafe"
+            ? `<a
+          class="btn btn-outline"
+          href="${openRiceUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>OpenRice 睇食評相</span>
+          ${ICONS.external}
+        </a>`
+            : ""
+        }
       </div>
 
       <div class="report-box">
@@ -847,18 +902,21 @@
   async function loadPhotos(placeId) {
     const gridEl = document.getElementById("photosGrid");
     if (!gridEl) return;
-    let photos = [];
+    const placeObj = state.places.find((x) => x.id === placeId);
+    const builtInPhotos = Array.isArray(placeObj?.photos) ? placeObj.photos : [];
+    let userPhotos = [];
     try {
       const res = await fetch(`/api/places/${encodeURIComponent(placeId)}/photos`);
       if (!res.ok) throw new Error("No API");
       const data = await res.json();
-      photos = data.photos || [];
+      userPhotos = data.photos || [];
     } catch {
-      photos = JSON.parse(localStorage.getItem(`pawmap_hk_photos_${placeId}`) || "[]");
+      userPhotos = JSON.parse(localStorage.getItem(`pawmap_hk_photos_${placeId}`) || "[]");
     }
+    const photos = [...userPhotos, ...builtInPhotos];
 
     if (photos.length === 0) {
-      gridEl.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin:0;grid-column:1/-1;">暫時未有實拍相片，歡迎按右上角「上載相片」分享現場環境。</p>`;
+      gridEl.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin:0;grid-column:1/-1;">暫時未有實拍相片，歡迎按右上角「上載相片」或按上方 Google / OpenRice 睇相。</p>`;
       return;
     }
 
@@ -993,6 +1051,13 @@
           state.district = "all";
           populateDistrictSelect();
         }
+        if (group === "category" && val !== "餐廳 / Cafe" && val !== "all") {
+          state.cuisine = "all";
+          if (cuisineSelect) {
+            cuisineSelect.value = "all";
+            cuisineSelect.classList.remove("is-filtered");
+          }
+        }
         state.visibleLimit = PAGE_SIZE;
         document.querySelectorAll(`.chip[data-filter="${group}"]`).forEach((c) => {
           c.classList.toggle("active", c.dataset.value === val);
@@ -1006,6 +1071,21 @@
         state.district = districtSelect.value;
         state.visibleLimit = PAGE_SIZE;
         districtSelect.classList.toggle("is-filtered", state.district !== "all");
+        render();
+      });
+    }
+
+    if (cuisineSelect) {
+      cuisineSelect.addEventListener("change", () => {
+        state.cuisine = cuisineSelect.value;
+        if (state.cuisine !== "all" && state.category !== "餐廳 / Cafe") {
+          state.category = "餐廳 / Cafe";
+          document.querySelectorAll(`.chip[data-filter="category"]`).forEach((c) => {
+            c.classList.toggle("active", c.dataset.value === "餐廳 / Cafe");
+          });
+        }
+        state.visibleLimit = PAGE_SIZE;
+        cuisineSelect.classList.toggle("is-filtered", state.cuisine !== "all");
         render();
       });
     }
@@ -1349,6 +1429,7 @@
     }
 
     populateDistrictSelect();
+    populateCuisineSelect();
     render();
 
     // Auto-open shared place link (?place=<id> or #place=<id>)

@@ -50,7 +50,9 @@ def init_db():
                 rule_note TEXT DEFAULT '',
                 facilities_note TEXT DEFAULT '',
                 tags_json TEXT DEFAULT '[]',
-                reports_count INTEGER DEFAULT 1
+                reports_count INTEGER DEFAULT 1,
+                cuisine TEXT DEFAULT '',
+                photos_json TEXT DEFAULT '[]'
             )
             """
         )
@@ -110,6 +112,8 @@ def _row_to_place(row):
         "facilitiesNote": row["facilities_note"],
         "tags": json.loads(row["tags_json"] or "[]"),
         "reportsCount": row["reports_count"],
+        "cuisine": row["cuisine"] if "cuisine" in row.keys() else "",
+        "photos": json.loads(row["photos_json"] or "[]") if "photos_json" in row.keys() else [],
     }
 
 
@@ -136,6 +140,8 @@ def _place_tuple(p):
         p.get("facilitiesNote", ""),
         json.dumps(p.get("tags", []), ensure_ascii=False),
         int(p.get("reportsCount", 1)),
+        p.get("cuisine", ""),
+        json.dumps(p.get("photos", []), ensure_ascii=False),
     )
 
 
@@ -152,8 +158,9 @@ def seed_from_json(conn=None):
             INSERT OR REPLACE INTO places (
                 id, name, name_en, region, district, mtr, category, address,
                 lat, lng, hours, phone, status, last_verified, source, price,
-                rules_json, rule_note, facilities_note, tags_json, reports_count
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                rules_json, rule_note, facilities_note, tags_json, reports_count,
+                cuisine, photos_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             [_place_tuple(p) for p in places],
         )
@@ -184,8 +191,9 @@ def insert_place(place):
             INSERT INTO places (
                 id, name, name_en, region, district, mtr, category, address,
                 lat, lng, hours, phone, status, last_verified, source, price,
-                rules_json, rule_note, facilities_note, tags_json, reports_count
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                rules_json, rule_note, facilities_note, tags_json, reports_count,
+                cuisine, photos_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             _place_tuple(place),
         )

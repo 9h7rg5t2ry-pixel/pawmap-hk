@@ -1187,6 +1187,34 @@ html, body {
 }
 
 /* Detail View */
+@media (min-width: 861px) {
+  #detailModal {
+    display: block;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  #detailModal .modal-backdrop {
+    display: none;
+  }
+
+  #detailModal .detail-card {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 420px;
+    max-width: 420px;
+    max-height: none;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--border);
+    box-shadow: 6px 0 24px rgba(17, 24, 39, 0.12);
+    pointer-events: auto;
+  }
+}
+
 .detail-header {
   padding-right: 34px;
   margin-bottom: 14px;

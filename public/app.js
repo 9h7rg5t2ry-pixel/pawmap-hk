@@ -56,6 +56,7 @@
     sortMode: "default", // "default" | "distance"
     visibleLimit: PAGE_SIZE,
     mapBounds: null,
+    activePlaceId: null,
     gpsWatchId: null,
     gpsCenteredOnce: false,
   };
@@ -559,6 +560,9 @@
 
     placesListEl.querySelectorAll(".place-card").forEach((card) => {
       const id = card.dataset.id;
+      if (state.activePlaceId === id) {
+        card.classList.add("is-active");
+      }
       card.addEventListener("click", () => openDetail(id));
       card.addEventListener("mouseenter", () => setMarkerHover(id, true));
       card.addEventListener("mouseleave", () => setMarkerHover(id, false));
@@ -624,9 +628,37 @@
     renderMap(filtered);
   }
 
+  function focusPlaceOnMap(place) {
+    if (!map || !place || typeof place.lat !== "number" || typeof place.lng !== "number") return;
+    map.setView([place.lat, place.lng], Math.max(map.getZoom(), 16), { animate: true });
+    const marker = markersById.get(place.id);
+    if (marker) {
+      setTimeout(() => {
+        if (typeof markersLayer.zoomToShowLayer === "function") {
+          markersLayer.zoomToShowLayer(marker, () => {
+            marker.openPopup();
+            setMarkerHover(place.id, true);
+          });
+        } else {
+          marker.openPopup();
+          setMarkerHover(place.id, true);
+        }
+      }, 240);
+    }
+  }
+
   function openDetail(placeId) {
     const p = state.places.find((item) => item.id === placeId);
     if (!p) return;
+
+    if (state.activePlaceId && state.activePlaceId !== placeId) {
+      setMarkerHover(state.activePlaceId, false);
+    }
+    state.activePlaceId = placeId;
+    placesListEl.querySelectorAll(".place-card").forEach((c) => {
+      c.classList.toggle("is-active", c.dataset.id === placeId);
+    });
+    focusPlaceOnMap(p);
 
     const status = STATUS_META[p.status] || STATUS_META.verified;
     const openNow = isOpenNow(p);
@@ -1103,8 +1135,15 @@
 
   function closeModal(id) {
     document.getElementById(id).classList.add("hidden");
-    if (id === "detailModal" && (window.location.search.includes("place=") || window.location.hash.startsWith("#place="))) {
-      history.replaceState(null, "", window.location.pathname);
+    if (id === "detailModal") {
+      if (state.activePlaceId) {
+        setMarkerHover(state.activePlaceId, false);
+        state.activePlaceId = null;
+        placesListEl.querySelectorAll(".place-card.is-active").forEach((c) => c.classList.remove("is-active"));
+      }
+      if (window.location.search.includes("place=") || window.location.hash.startsWith("#place=")) {
+        history.replaceState(null, "", window.location.pathname);
+      }
     }
   }
 

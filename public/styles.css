@@ -1,22 +1,24 @@
 :root {
   --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-subtle: #F7F8FA;
-  --surface-hover: #F3F4F6;
-  --border: #E5E7EB;
-  --border-light: #F0F1F3;
-  --border-input: #D1D5DB;
-  --text: #111827;
-  --text-secondary: #4B5563;
-  --text-muted: #8A94A6;
-  --ink: #18181B;
-  --ink-hover: #27272A;
+  --surface-subtle: #F9F7F5;
+  --surface-hover: #F3F0EC;
+  --border: #E8E2DC;
+  --border-light: #F2EDE8;
+  --border-input: #D6CFC7;
+  --text: #1F2421;
+  --text-secondary: #525866;
+  --text-muted: #8A8F99;
+  --ink: #E05A47;
+  --ink-hover: #C84634;
+  --accent-soft: #FDF1EF;
+  --accent-border: #F5CFC8;
   --status-verified: #10B981;
   --status-changed: #F59E0B;
   --status-closed: #EF4444;
-  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
-  --shadow-md: 0 4px 16px rgba(17, 24, 39, 0.08);
-  --shadow-lg: 0 20px 48px rgba(17, 24, 39, 0.16);
+  --shadow-sm: 0 1px 2px rgba(31, 36, 33, 0.05);
+  --shadow-md: 0 4px 16px rgba(31, 36, 33, 0.08);
+  --shadow-lg: 0 20px 48px rgba(31, 36, 33, 0.16);
 }
 
 * {
@@ -66,10 +68,19 @@ html, body {
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
   color: var(--text);
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
   flex-shrink: 0;
 }
 
@@ -77,19 +88,18 @@ html, body {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .brand-tag {
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--text-secondary);
-  background: var(--surface-hover);
-  border: 1px solid var(--border);
+  color: var(--ink-hover);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   border-radius: 4px;
   padding: 1px 5px;
-  transform: translateY(-1px);
 }
 
 /* Search */
@@ -108,7 +118,7 @@ html, body {
 .search-box:focus-within {
   background: var(--surface);
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.06);
+  box-shadow: 0 0 0 3px rgba(224, 90, 71, 0.14);
 }
 
 .search-icon {
@@ -320,7 +330,7 @@ html, body {
 
 .segmented .chip.active {
   background: var(--surface);
-  color: var(--ink);
+  color: var(--ink-hover);
   font-weight: 600;
   box-shadow: var(--shadow-sm);
 }
@@ -443,7 +453,7 @@ html, body {
 
 .place-card:hover,
 .place-card.is-active {
-  background: #F9FAFB;
+  background: var(--accent-soft);
   box-shadow: inset 3px 0 0 var(--ink);
 }
 
@@ -575,8 +585,8 @@ html, body {
   line-height: 1.4;
   padding: 2px 7px;
   border-radius: 4px;
-  background: var(--surface-hover);
-  color: #374151;
+  background: #F4EFEA;
+  color: #4A433D;
 }
 
 .source-tag {
@@ -1004,11 +1014,11 @@ html, body {
 
 /* Custom Minimal Cluster Badges */
 .paw-cluster {
-  background: rgba(24, 24, 27, 0.9);
+  background: rgba(224, 90, 71, 0.92);
   color: #FFFFFF;
   border: 2px solid #FFFFFF;
   border-radius: 50%;
-  box-shadow: 0 3px 10px rgba(17, 24, 39, 0.25);
+  box-shadow: 0 3px 10px rgba(200, 70, 52, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1019,7 +1029,7 @@ html, body {
 }
 
 .paw-cluster.cluster-lg {
-  background: #18181B;
+  background: #C84634;
   font-size: 12.5px;
 }
 

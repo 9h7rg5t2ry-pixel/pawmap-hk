@@ -72,6 +72,8 @@
   const favCountEl = document.getElementById("favCount");
   const favFilterBtn = document.getElementById("favFilterBtn");
   const openTransitBtn = document.getElementById("openTransitBtn");
+  const openContactBtn = document.getElementById("openContactBtn");
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
   const searchAreaBtn = document.getElementById("searchAreaBtn");
   const clearAreaBtn = document.getElementById("clearAreaBtn");
   const districtSelect = document.getElementById("districtSelect");
@@ -1272,6 +1274,18 @@
     if (openTransitBtn) {
       openTransitBtn.addEventListener("click", () => {
         document.getElementById("transitModal").classList.remove("hidden");
+      });
+    }
+
+    if (openContactBtn) {
+      openContactBtn.addEventListener("click", () => {
+        document.getElementById("contactModal").classList.remove("hidden");
+      });
+    }
+
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener("click", () => {
+        copyText("pawmaphk@gmail.com", "已複製 pawmaphk@gmail.com");
       });
     }
 

@@ -60,6 +60,13 @@
             </svg>
             <span class="action-label">交通指南</span>
           </button>
+          <button id="openContactBtn" class="btn btn-outline" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span class="action-label">聯絡</span>
+          </button>
           <button id="favFilterBtn" class="btn btn-outline" type="button" aria-pressed="false">
             <svg class="bookmark-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
@@ -330,6 +337,40 @@
           <h4>的士 &amp; 寵物專車</h4>
           <p>普通市區的士司機有權酌情接載（或需另收動物附加費），建議使用有「寵物友善」標記嘅 Call 車選項（如 Uber Pet、GoGoVan 寵物接送或專屬 Pet Taxi）。</p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-backdrop" data-close="contactModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="contactModal" aria-label="關閉">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <h2 id="contactTitle">聯絡 PawMap HK</h2>
+      <p class="modal-desc">商戶更新寵物友善政策、活動合作或意見反映，歡迎隨時電郵聯絡我哋。</p>
+      <div class="detail-info-grid">
+        <div class="detail-info-item">
+          <div class="detail-info-main">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <a href="mailto:pawmaphk@gmail.com">pawmaphk@gmail.com</a>
+          </div>
+          <button id="copyEmailBtn" class="inline-action-btn" type="button">複製</button>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <a
+          class="btn btn-primary"
+          href="mailto:pawmaphk@gmail.com?subject=%5BPawMap%20HK%5D%20%E6%9F%A5%E8%A9%A2%20%2F%20%E8%B3%87%E6%96%99%E6%9B%B4%E6%96%B0"
+        >發送電郵</a>
+        <button type="button" class="btn btn-outline" data-close="contactModal">關閉</button>
       </div>
     </div>
   </div>

@@ -52,7 +52,8 @@ def init_db():
                 tags_json TEXT DEFAULT '[]',
                 reports_count INTEGER DEFAULT 1,
                 cuisine TEXT DEFAULT '',
-                photos_json TEXT DEFAULT '[]'
+                photos_json TEXT DEFAULT '[]',
+                sub_district TEXT DEFAULT ''
             )
             """
         )
@@ -114,6 +115,7 @@ def _row_to_place(row):
         "reportsCount": row["reports_count"],
         "cuisine": row["cuisine"] if "cuisine" in row.keys() else "",
         "photos": json.loads(row["photos_json"] or "[]") if "photos_json" in row.keys() else [],
+        "subDistrict": row["sub_district"] if "sub_district" in row.keys() else "",
     }
 
 
@@ -142,6 +144,7 @@ def _place_tuple(p):
         int(p.get("reportsCount", 1)),
         p.get("cuisine", ""),
         json.dumps(p.get("photos", []), ensure_ascii=False),
+        p.get("subDistrict", ""),
     )
 
 
@@ -159,8 +162,8 @@ def seed_from_json(conn=None):
                 id, name, name_en, region, district, mtr, category, address,
                 lat, lng, hours, phone, status, last_verified, source, price,
                 rules_json, rule_note, facilities_note, tags_json, reports_count,
-                cuisine, photos_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                cuisine, photos_json, sub_district
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             [_place_tuple(p) for p in places],
         )
@@ -192,8 +195,8 @@ def insert_place(place):
                 id, name, name_en, region, district, mtr, category, address,
                 lat, lng, hours, phone, status, last_verified, source, price,
                 rules_json, rule_note, facilities_note, tags_json, reports_count,
-                cuisine, photos_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                cuisine, photos_json, sub_district
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             _place_tuple(place),
         )

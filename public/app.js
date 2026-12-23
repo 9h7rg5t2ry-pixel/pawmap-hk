@@ -43,6 +43,7 @@
     favorites: new Set(JSON.parse(localStorage.getItem("pawmap_hk_favs") || "[]")),
     region: "all",
     district: "all",
+    subDistrict: "all",
     category: "all",
     cuisine: "all",
     rules: new Set(),
@@ -80,6 +81,7 @@
   const searchAreaBtn = document.getElementById("searchAreaBtn");
   const clearAreaBtn = document.getElementById("clearAreaBtn");
   const districtSelect = document.getElementById("districtSelect");
+  const subDistrictSelect = document.getElementById("subDistrictSelect");
   const cuisineSelect = document.getElementById("cuisineSelect");
   const sortToggleBtn = document.getElementById("sortToggleBtn");
   const sortLabel = document.getElementById("sortLabel");
@@ -346,6 +348,42 @@
     }
     districtSelect.value = state.district;
     districtSelect.classList.toggle("is-filtered", state.district !== "all");
+    populateSubDistrictSelect();
+  }
+
+  function populateSubDistrictSelect() {
+    if (!subDistrictSelect) return;
+    if (state.district === "all") {
+      state.subDistrict = "all";
+      subDistrictSelect.classList.add("hidden");
+      subDistrictSelect.innerHTML = `<option value="all">全部細分區</option>`;
+      return;
+    }
+
+    const counts = {};
+    state.places.forEach((p) => {
+      if (p.district === state.district && p.subDistrict) {
+        counts[p.subDistrict] = (counts[p.subDistrict] || 0) + 1;
+      }
+    });
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    if (entries.length <= 1) {
+      state.subDistrict = "all";
+      subDistrictSelect.classList.add("hidden");
+      return;
+    }
+
+    let html = `<option value="all">全部${escapeHtml(state.district)}</option>`;
+    entries.forEach(([sub, cnt]) => {
+      html += `<option value="${escapeHtml(sub)}">${escapeHtml(sub)} (${cnt})</option>`;
+    });
+    subDistrictSelect.innerHTML = html;
+    if (state.subDistrict !== "all" && !counts[state.subDistrict]) {
+      state.subDistrict = "all";
+    }
+    subDistrictSelect.value = state.subDistrict;
+    subDistrictSelect.classList.remove("hidden");
+    subDistrictSelect.classList.toggle("is-filtered", state.subDistrict !== "all");
   }
 
   function populateCuisineSelect() {
@@ -382,6 +420,7 @@
       .filter((p) => {
         if (state.region !== "all" && p.region !== state.region) return false;
         if (state.district !== "all" && p.district !== state.district) return false;
+        if (state.subDistrict !== "all" && p.subDistrict !== state.subDistrict) return false;
         if (state.category !== "all" && p.category !== state.category) return false;
         if (state.cuisine !== "all" && p.cuisine !== state.cuisine) return false;
         if (state.verifiedOnly && p.status !== "verified") return false;
@@ -401,6 +440,7 @@
             p.nameEn,
             p.region,
             p.district,
+            p.subDistrict,
             p.mtr,
             p.address,
             p.category,
@@ -472,6 +512,7 @@
               ? `<span class="open-text-closed">休息中</span>`
               : "";
         const catDisplay = p.cuisine ? `${p.category} · ${p.cuisine}` : p.category;
+        const locDisplay = p.subDistrict && p.subDistrict !== p.district ? `${p.district} (${p.subDistrict})` : p.district;
         const firstPhoto = Array.isArray(p.photos) && p.photos.length > 0 ? p.photos[0].dataUrl : "";
 
         return `
@@ -488,7 +529,7 @@
                   >${isFav ? ICONS.bookmarkFilled : ICONS.bookmark}</button>
                 </div>
                 <div class="card-meta-row">
-                  <span class="card-location">${escapeHtml(p.district)} · ${escapeHtml(catDisplay)}${distHtml}</span>
+                  <span class="card-location">${escapeHtml(locDisplay)} · ${escapeHtml(catDisplay)}${distHtml}</span>
                   <span class="status-inline">
                     <i class="dot ${status.dotCls}"></i>
                     <span>${openHtml || status.label} · ${escapeHtml(shortDate)}</span>
@@ -1095,8 +1136,19 @@
     if (districtSelect) {
       districtSelect.addEventListener("change", () => {
         state.district = districtSelect.value;
+        state.subDistrict = "all";
         state.visibleLimit = PAGE_SIZE;
         districtSelect.classList.toggle("is-filtered", state.district !== "all");
+        populateSubDistrictSelect();
+        render();
+      });
+    }
+
+    if (subDistrictSelect) {
+      subDistrictSelect.addEventListener("change", () => {
+        state.subDistrict = subDistrictSelect.value;
+        state.visibleLimit = PAGE_SIZE;
+        subDistrictSelect.classList.toggle("is-filtered", state.subDistrict !== "all");
         render();
       });
     }

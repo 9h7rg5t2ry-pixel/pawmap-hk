@@ -72,6 +72,9 @@
   const favCountEl = document.getElementById("favCount");
   const favFilterBtn = document.getElementById("favFilterBtn");
   const openTransitBtn = document.getElementById("openTransitBtn");
+  const openSubmitMenuBtn = document.getElementById("openSubmitMenuBtn");
+  const submitMenuModal = document.getElementById("submitMenuModal");
+  const submitMenuForm = document.getElementById("submitMenuForm");
   const openContactBtn = document.getElementById("openContactBtn");
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const searchAreaBtn = document.getElementById("searchAreaBtn");
@@ -735,7 +738,10 @@
       <div class="photos-box">
         <div class="photos-header">
           <h4>用家實拍相片</h4>
-          <button id="triggerPhotoUploadBtn" class="btn btn-outline btn-sm" type="button">上載相片</button>
+          <div style="display:flex;gap:6px;">
+            <button id="detailSubmitMenuBtn" class="btn btn-outline btn-sm" type="button">提交相片/餐牌</button>
+            <button id="triggerPhotoUploadBtn" class="btn btn-outline btn-sm" type="button">本機預覽上載</button>
+          </div>
           <input id="detailPhotoInput" type="file" accept="image/*" multiple class="hidden" />
         </div>
         <div class="photo-upload-row">
@@ -806,6 +812,13 @@
 
     loadPhotos(p.id);
     loadComments(p.id);
+
+    const detailSubmitMenuBtn = document.getElementById("detailSubmitMenuBtn");
+    if (detailSubmitMenuBtn) {
+      detailSubmitMenuBtn.addEventListener("click", () => {
+        openSubmitMenuModalForPlace(p);
+      });
+    }
 
     const triggerPhotoBtn = document.getElementById("triggerPhotoUploadBtn");
     const detailPhotoInput = document.getElementById("detailPhotoInput");
@@ -1034,6 +1047,17 @@
       showMapBtn.classList.remove("active");
       showListBtn.classList.add("active");
     }
+  }
+
+  function openSubmitMenuModalForPlace(place = null) {
+    if (!submitMenuModal || !submitMenuForm) return;
+    submitMenuForm.reset();
+    if (place) {
+      submitMenuForm.elements.placeId.value = place.id || "";
+      submitMenuForm.elements.placeName.value = place.name || "";
+      submitMenuForm.elements.district.value = place.district || "";
+    }
+    submitMenuModal.classList.remove("hidden");
   }
 
   function closeModal(id) {
@@ -1274,6 +1298,39 @@
     if (openTransitBtn) {
       openTransitBtn.addEventListener("click", () => {
         document.getElementById("transitModal").classList.remove("hidden");
+      });
+    }
+
+    if (openSubmitMenuBtn) {
+      openSubmitMenuBtn.addEventListener("click", () => openSubmitMenuModalForPlace(null));
+    }
+
+    if (submitMenuForm) {
+      submitMenuForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(submitMenuForm);
+        const placeName = String(fd.get("placeName") || "").trim();
+        const district = String(fd.get("district") || "").trim();
+        const placeId = String(fd.get("placeId") || "").trim();
+        const submissionType = String(fd.get("submissionType") || "店舖環境相 + 餐牌");
+        const menuDetails = String(fd.get("menuDetails") || "").trim();
+        const senderInfo = String(fd.get("senderInfo") || "").trim();
+
+        const subject = `[PawMap HK 提交資料] ${placeName}（${district}）- ${submissionType}`;
+        const bodyLines = [
+          `店名：${placeName}`,
+          `地區：${district}`,
+          placeId ? `地點編號：${placeId}` : "",
+          `提交類型：${submissionType}`,
+          menuDetails ? `\n餐牌 / 毛孩餐單內容：\n${menuDetails}` : "",
+          senderInfo ? `\n提交人 / 聯絡方法：${senderInfo}` : "",
+          "\n（請於此電郵附上店舖實拍相片或餐牌圖片/PDF，多謝你令香港毛孩地圖更齊全！）",
+        ].filter(Boolean);
+
+        const mailto = `mailto:pawmaphk@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+        window.location.href = mailto;
+        closeModal("submitMenuModal");
+        showToast("已開啟電郵草稿，記得附上相片或餐牌檔案再發送");
       });
     }
 

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: pawmap-hk
+    runtime: python
+    buildCommand: python3 scripts/enrich_mtr.py
+    startCommand: python3 server.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0

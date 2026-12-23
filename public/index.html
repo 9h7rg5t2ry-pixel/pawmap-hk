@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#18181B" />
+  <title>PawMap HK — 香港寵物友善地圖</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact 2-row utility header -->
+    <header class="topbar">
+      <div class="topbar-main">
+        <a href="/" class="brand" aria-label="PawMap HK">
+          <span class="brand-name">PawMap</span>
+          <span class="brand-tag">HK</span>
+        </a>
+
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="搜尋店名、地區、港鐵站、獸醫、公園（如西九、南豐紗廠、赤柱）"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="icon-btn-inline hidden" type="button" aria-label="清除搜尋">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <button id="locateBtn" class="locate-inline-btn" type="button" title="定位我附近">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+            </svg>
+            <span>附近</span>
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button id="openTransitBtn" class="btn btn-outline" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="16" rx="2"></rect>
+              <path d="M4 11h16"></path>
+              <path d="M12 3v8"></path>
+              <path d="M8 19l-2 3"></path>
+              <path d="M16 19l2 3"></path>
+            </svg>
+            <span class="action-label">交通指南</span>
+          </button>
+          <button id="favFilterBtn" class="btn btn-outline" type="button" aria-pressed="false">
+            <svg class="bookmark-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="action-label">收藏</span>
+            <span id="favCount" class="count-num">0</span>
+          </button>
+          <button id="openSubmitBtn" class="btn btn-primary" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>報料</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Understated filter bar -->
+      <div class="filters-bar">
+        <div class="filter-group segmented" role="group" aria-label="地區篩選">
+          <button class="chip active" data-filter="region" data-value="all">全港</button>
+          <button class="chip" data-filter="region" data-value="港島">港島</button>
+          <button class="chip" data-filter="region" data-value="九龍">九龍</button>
+          <button class="chip" data-filter="region" data-value="新界">新界</button>
+        </div>
+
+        <select id="districtSelect" class="district-select" aria-label="十八區篩選">
+          <option value="all">全部十八區</option>
+        </select>
+
+        <div class="filter-divider" aria-hidden="true"></div>
+
+        <div class="filter-group" role="group" aria-label="類別篩選">
+          <button class="chip active" data-filter="category" data-value="all">全部</button>
+          <button class="chip" data-filter="category" data-value="餐廳 / Cafe">餐廳 / Cafe</button>
+          <button class="chip" data-filter="category" data-value="商場">商場</button>
+          <button class="chip" data-filter="category" data-value="公園 / 海濱">公園 / 海濱</button>
+          <button class="chip" data-filter="category" data-value="獸醫 / 急症">獸醫 / 急症</button>
+          <button class="chip" data-filter="category" data-value="寵物店 / 美容">寵物店 / 美容</button>
+        </div>
+
+        <div class="filter-divider" aria-hidden="true"></div>
+
+        <div class="filter-group" role="group" aria-label="毛孩守則及設施篩選">
+          <button class="chip rule-chip" data-open-now="true">營業中</button>
+          <button class="chip rule-chip" data-rule="indoor">可入室內</button>
+          <button class="chip rule-chip" data-rule="outdoor">露天座位</button>
+          <button class="chip rule-chip" data-rule="off_leash">可放繩區</button>
+          <button class="chip rule-chip" data-rule="large_dog_ok">歡迎大狗</button>
+          <button class="chip rule-chip" data-rule="carrier_required">需入袋/車</button>
+          <button class="chip rule-chip" data-rule="pet_menu">毛孩餐單</button>
+          <button class="chip rule-chip" data-rule="stroller_rental">借用寵物車</button>
+          <button class="chip rule-chip" data-rule="pet_toilet">設寵物廁所</button>
+          <button class="chip rule-chip" data-rule="open_24h">24小時</button>
+          <button class="chip rule-chip" data-status-only="verified">只睇已核實</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split View -->
+    <main class="main-content">
+      <section id="listPane" class="list-pane">
+        <div class="list-header">
+          <div class="list-header-left">
+            <span id="resultsCount" class="results-count">載入中</span>
+            <span id="sourceHint" class="freshness-note">綜合開放數據及核實資料</span>
+          </div>
+          <button id="sortToggleBtn" class="sort-btn hidden" type="button" title="切換排序">
+            <span id="sortLabel">按距離</span>
+          </button>
+        </div>
+        <div id="placesList" class="places-list"></div>
+      </section>
+
+      <section id="mapPane" class="map-pane">
+        <div class="map-area-bar">
+          <button id="searchAreaBtn" class="area-btn hidden" type="button">搜尋此區域</button>
+          <button id="clearAreaBtn" class="area-btn area-btn-active hidden" type="button">已鎖定地圖範圍 · 重設</button>
+        </div>
+        <div id="map"></div>
+        <button id="mapGpsBtn" class="map-gps-btn" type="button" title="即時 GPS 定位追蹤" aria-label="即時 GPS 定位追蹤">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+            <circle cx="12" cy="12" r="8" stroke-opacity="0.35"></circle>
+          </svg>
+        </button>
+        <div class="map-legend" aria-label="地圖圖例">
+          <span><i class="dot dot-verified"></i>已核實</span>
+          <span><i class="dot dot-changed"></i>政策有變</span>
+          <span><i class="dot dot-closed"></i>已結業</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile View Switcher -->
+    <div class="mobile-switcher">
+      <button id="showListBtn" class="switch-btn active" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <line x1="3" y1="6" x2="3.01" y2="6"></line>
+          <line x1="3" y1="12" x2="3.01" y2="12"></line>
+          <line x1="3" y1="18" x2="3.01" y2="18"></line>
+        </svg>
+        <span>清單</span>
+        <span id="mobileCount" class="count-num">0</span>
+      </button>
+      <button id="showMapBtn" class="switch-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+          <line x1="8" y1="2" x2="8" y2="18"></line>
+          <line x1="16" y1="6" x2="16" y2="22"></line>
+        </svg>
+        <span>地圖</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Place Detail Modal -->
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close="detailModal"></div>
+    <div class="modal-card detail-card">
+      <button class="modal-close" data-close="detailModal" aria-label="關閉">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Submit New Place Modal -->
+  <div id="submitModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <div class="modal-backdrop" data-close="submitModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="submitModal" aria-label="關閉">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <h2 id="submitTitle">報料新寵物友善地點</h2>
+      <p class="modal-desc">分享你去過嘅香港寵物友善舖頭、公園或診所，等其他主人參考最新資料。</p>
+      <form id="submitForm" class="form-stack">
+        <label>
+          <span>店名 / 地點名稱 *</span>
+          <input name="name" type="text" required placeholder="例如：Chill Paw Cafe (大坑)" />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>區域 *</span>
+            <select name="region" required>
+              <option value="港島">港島</option>
+              <option value="九龍" selected>九龍</option>
+              <option value="新界">新界</option>
+            </select>
+          </label>
+          <label>
+            <span>地區 *</span>
+            <input name="district" type="text" required placeholder="例如：大坑 / 油尖旺" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>類別 *</span>
+            <select name="category" required>
+              <option value="餐廳 / Cafe">餐廳 / Cafe</option>
+              <option value="商場">商場</option>
+              <option value="公園 / 海濱">公園 / 海濱</option>
+              <option value="獸醫 / 急症">獸醫 / 急症</option>
+              <option value="寵物店 / 美容">寵物店 / 美容</option>
+            </select>
+          </label>
+          <label>
+            <span>消費 / 入場費</span>
+            <input name="price" type="text" placeholder="例如：免費入場 / $100 - $200" />
+          </label>
+        </div>
+        <label>
+          <span>詳細地址 *</span>
+          <input name="address" type="text" required placeholder="例如：香港大坑浣紗街 12 號地下" />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>港鐵站提示</span>
+            <input name="mtr" type="text" placeholder="例如：天后站 A1 出口步行 6 分鐘" />
+          </label>
+          <label>
+            <span>營業時間</span>
+            <input name="hours" type="text" placeholder="例如：10:00 - 21:00" />
+          </label>
+        </div>
+        <label>
+          <span>電話（選填）</span>
+          <input name="phone" type="text" placeholder="例如：2888 1234" />
+        </label>
+
+        <fieldset class="rules-fieldset">
+          <legend>毛孩守則及設施（可多選）</legend>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="indoor" /><span>可入室內</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="outdoor" /><span>露天座位</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="off_leash" /><span>可放繩區</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="large_dog_ok" /><span>歡迎大狗</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="carrier_required" /><span>需入袋/車</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="water_bowl" /><span>提供水碗</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="pet_menu" /><span>毛孩餐單</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="stroller_rental" /><span>借用寵物車</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="pet_toilet" /><span>設寵物廁所</span></label>
+          <label class="checkbox-tag"><input type="checkbox" name="rules" value="open_24h" /><span>24小時</span></label>
+        </fieldset>
+
+        <label>
+          <span>備註 / 親身體驗</span>
+          <textarea name="ruleNote" rows="2" placeholder="例如：冷氣位歡迎中大型犬落地，店員會主動提供水碗。"></textarea>
+        </label>
+
+        <label>
+          <span>設施 / 泊車貼士（選填）</span>
+          <textarea name="facilitiesNote" rows="2" placeholder="例如：附近有咪錶位，設有寵物升降機及飲水站。"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close="submitModal">取消</button>
+          <button type="submit" class="btn btn-primary">提交報料</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Transit Guide Modal -->
+  <div id="transitModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="transitTitle">
+    <div class="modal-backdrop" data-close="transitModal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="transitModal" aria-label="關閉">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <h2 id="transitTitle">香港毛孩出街交通指南</h2>
+      <p class="modal-desc">出發前快速核對各類公共交通最新帶寵物規定（實際安排以各營辦商最新公佈為準）。</p>
+      <div class="transit-grid">
+        <div class="transit-card">
+          <h4>港鐵 &amp; 輕鐵</h4>
+          <p>港鐵重鐵目前僅限導盲犬乘搭；輕鐵週末及公眾假期設「貓狗同行」試驗計劃（需購買專用通行證及將寵物完全放入寵物袋/箱，於最後一卡上落）。</p>
+        </div>
+        <div class="transit-card">
+          <h4>巴士 &amp; 寵物巴士</h4>
+          <p>一般專營巴士及小巴不準攜帶寵物（導盲犬除外）。九巴於週末及假日營運「寵物巴士團」專線往返西九、荃灣、沙田、將軍澳、馬灣等熱點。</p>
+        </div>
+        <div class="transit-card">
+          <h4>渡輪（往返離島）</h4>
+          <p>新渡輪（長洲、梅窩）及港九小輪（南丫島、坪洲）一般容許小型寵物入籠/袋或按規定購買寵物票及留在指定露天甲板區，建議出發前致電碼頭確認。</p>
+        </div>
+        <div class="transit-card">
+          <h4>的士 &amp; 寵物專車</h4>
+          <p>普通市區的士司機有權酌情接載（或需另收動物附加費），建議使用有「寵物友善」標記嘅 Call 車選項（如 Uber Pet、GoGoVan 寵物接送或專屬 Pet Taxi）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>

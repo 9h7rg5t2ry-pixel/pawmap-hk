@@ -1,0 +1,1104 @@
+(() => {
+  const PAGE_SIZE = 50;
+
+  const ICONS = {
+    bookmark: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`,
+    bookmarkFilled: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`,
+    pin: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
+    transit: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"></rect><path d="M4 11h16"></path><path d="M12 3v8"></path><path d="M8 19l-2 3"></path><path d="M16 19l2 3"></path><circle cx="8" cy="15" r="1"></circle><circle cx="16" cy="15" r="1"></circle></svg>`,
+    clock: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+    phone: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`,
+    wallet: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>`,
+    external: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`,
+    share: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`,
+  };
+
+  const RULE_LABELS = {
+    indoor: "可入室內",
+    outdoor: "露天座位",
+    off_leash: "可放繩區",
+    large_dog_ok: "歡迎大狗",
+    carrier_required: "需入袋/車",
+    water_bowl: "提供水碗",
+    pet_menu: "毛孩餐單",
+    stroller_rental: "借用寵物車",
+    pet_toilet: "設寵物廁所",
+    open_24h: "24小時",
+  };
+
+  const STATUS_META = {
+    verified: { label: "已核實", dotCls: "dot-verified" },
+    changed: { label: "政策有變", dotCls: "dot-changed" },
+    closed: { label: "已結業", dotCls: "dot-closed" },
+  };
+
+  const HK_DISTRICTS = {
+    港島: ["中西區", "灣仔", "東區", "南區"],
+    九龍: ["油尖旺", "深水埗", "九龍城", "黃大仙", "觀塘"],
+    新界: ["葵青", "荃灣", "屯門", "元朗", "北區", "大埔", "沙田", "西貢", "離島"],
+  };
+
+  const state = {
+    places: [],
+    favorites: new Set(JSON.parse(localStorage.getItem("pawmap_hk_favs") || "[]")),
+    region: "all",
+    district: "all",
+    category: "all",
+    rules: new Set(),
+    openNowOnly: false,
+    verifiedOnly: false,
+    favoritesOnly: false,
+    search: "",
+    mobileView: "list",
+    userCoords: null,
+    sortMode: "default", // "default" | "distance"
+    visibleLimit: PAGE_SIZE,
+    mapBounds: null,
+    gpsWatchId: null,
+    gpsCenteredOnce: false,
+  };
+
+  let map = null;
+  let markersLayer = null;
+  let markersById = new Map();
+  let userMarker = null;
+  let userAccuracyCircle = null;
+
+  // DOM Elements
+  const placesListEl = document.getElementById("placesList");
+  const resultsCountEl = document.getElementById("resultsCount");
+  const mobileCountEl = document.getElementById("mobileCount");
+  const favCountEl = document.getElementById("favCount");
+  const favFilterBtn = document.getElementById("favFilterBtn");
+  const openTransitBtn = document.getElementById("openTransitBtn");
+  const searchAreaBtn = document.getElementById("searchAreaBtn");
+  const clearAreaBtn = document.getElementById("clearAreaBtn");
+  const districtSelect = document.getElementById("districtSelect");
+  const sortToggleBtn = document.getElementById("sortToggleBtn");
+  const sortLabel = document.getElementById("sortLabel");
+  const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const locateBtn = document.getElementById("locateBtn");
+  const mapGpsBtn = document.getElementById("mapGpsBtn");
+  const listPane = document.getElementById("listPane");
+  const mapPane = document.getElementById("mapPane");
+  const showListBtn = document.getElementById("showListBtn");
+  const showMapBtn = document.getElementById("showMapBtn");
+  const detailModal = document.getElementById("detailModal");
+  const detailBody = document.getElementById("detailBody");
+  const submitModal = document.getElementById("submitModal");
+  const submitForm = document.getElementById("submitForm");
+  const openSubmitBtn = document.getElementById("openSubmitBtn");
+  const toastEl = document.getElementById("toast");
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove("hidden");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      toastEl.classList.add("hidden");
+    }, 2600);
+  }
+
+  function escapeHtml(str = "") {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatShortDate(dateStr = "") {
+    const m = String(dateStr).match(/^\d{4}-(\d{2})-(\d{2})$/);
+    if (m) return `${m[1]}/${m[2]}`;
+    return dateStr || "近期";
+  }
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const toRad = (v) => (v * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function formatDistance(km) {
+    if (km == null || Number.isNaN(km)) return "";
+    if (km < 1) return `${Math.round(km * 1000)} m`;
+    return `${km.toFixed(1)} km`;
+  }
+
+  // Returns true (open), false (closed), or null (unknown)
+  function isOpenNow(place) {
+    const rules = place.rules || [];
+    const hours = String(place.hours || "").trim();
+    if (place.status === "closed") return false;
+    if (rules.includes("open_24h") || hours.includes("24 小時") || hours.includes("24小時") || hours.includes("24/7") || hours.includes("全日")) {
+      return true;
+    }
+    const m = hours.match(/(\d{1,2}):(\d{2})\s*[-–~至]\s*(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    const now = new Date();
+    const cur = now.getHours() * 60 + now.getMinutes();
+    const start = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    const end = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+    if (end > start) return cur >= start && cur <= end;
+    if (end < start) return cur >= start || cur <= end; // overnight
+    return true;
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(successMsg),
+        () => fallbackCopy(text, successMsg)
+      );
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg);
+    } catch {
+      showToast("複製失敗");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function saveFavorites() {
+    localStorage.setItem("pawmap_hk_favs", JSON.stringify([...state.favorites]));
+    favCountEl.textContent = state.favorites.size;
+  }
+
+  function toggleFavorite(placeId, e) {
+    if (e) e.stopPropagation();
+    if (state.favorites.has(placeId)) {
+      state.favorites.delete(placeId);
+      showToast("已從收藏移除");
+    } else {
+      state.favorites.add(placeId);
+      showToast("已加入收藏");
+    }
+    saveFavorites();
+    render();
+  }
+
+  function setMarkerHover(placeId, hovered) {
+    const marker = markersById.get(placeId);
+    if (!marker) return;
+    const el = marker.getElement();
+    if (el) {
+      const pin = el.querySelector(".map-pin");
+      if (pin) pin.classList.toggle("is-hovered", hovered);
+    }
+    marker.setZIndexOffset(hovered ? 1000 : 0);
+  }
+
+  function initMap() {
+    map = L.map("map", { zoomControl: true }).setView([22.3193, 114.1694], 12);
+
+    const googleStreet = L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&hl=zh-HK&x={x}&y={y}&z={z}", {
+      subdomains: ["0", "1", "2", "3"],
+      maxZoom: 20,
+      attribution: "&copy; Google Maps",
+    });
+
+    const googleHybrid = L.tileLayer("https://mt{s}.google.com/vt/lyrs=y&hl=zh-HK&x={x}&y={y}&z={z}", {
+      subdomains: ["0", "1", "2", "3"],
+      maxZoom: 20,
+      attribution: "&copy; Google Maps",
+    });
+
+    const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors",
+    });
+
+    googleStreet.addTo(map);
+    L.control.layers(
+      {
+        "Google 地圖": googleStreet,
+        "Google 衛星": googleHybrid,
+        "OpenStreetMap": osmLayer,
+      },
+      null,
+      { position: "topright" }
+    ).addTo(map);
+
+    map.on("moveend", () => {
+      if (searchAreaBtn && !state.mapBounds) {
+        searchAreaBtn.classList.remove("hidden");
+      } else if (searchAreaBtn && state.mapBounds) {
+        searchAreaBtn.classList.remove("hidden");
+      }
+    });
+
+    if (typeof L.markerClusterGroup === "function") {
+      markersLayer = L.markerClusterGroup({
+        maxClusterRadius: 42,
+        spiderfyOnMaxZoom: true,
+        showCoverageOnHover: false,
+        iconCreateFunction: (cluster) => {
+          const count = cluster.getChildCount();
+          const size = count >= 50 ? 40 : count >= 15 ? 36 : 32;
+          const lgCls = count >= 50 ? "cluster-lg" : "";
+          return L.divIcon({
+            html: `<div class="paw-cluster ${lgCls}" style="width:${size}px;height:${size}px;">${count}</div>`,
+            className: "",
+            iconSize: [size, size],
+          });
+        },
+      });
+    } else {
+      markersLayer = L.layerGroup();
+    }
+    markersLayer.addTo(map);
+  }
+
+  function populateDistrictSelect() {
+    if (!districtSelect) return;
+    const counts = {};
+    state.places.forEach((p) => {
+      if (!p.district) return;
+      counts[p.district] = (counts[p.district] || 0) + 1;
+    });
+
+    const regionsToShow =
+      state.region === "all" ? ["港島", "九龍", "新界"] : [state.region];
+
+    let html = `<option value="all">${state.region === "all" ? "全部十八區" : `全部${state.region}分區`}</option>`;
+    regionsToShow.forEach((reg) => {
+      const dists = HK_DISTRICTS[reg] || [];
+      const opts = dists
+        .map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)} (${counts[d] || 0})</option>`)
+        .join("");
+      if (state.region === "all") {
+        html += `<optgroup label="${escapeHtml(reg)}">${opts}</optgroup>`;
+      } else {
+        html += opts;
+      }
+    });
+
+    districtSelect.innerHTML = html;
+    if (state.district !== "all" && ![...districtSelect.options].some((o) => o.value === state.district)) {
+      state.district = "all";
+    }
+    districtSelect.value = state.district;
+    districtSelect.classList.toggle("is-filtered", state.district !== "all");
+  }
+
+  function getFilteredPlaces() {
+    const q = state.search.trim().toLowerCase();
+    const list = state.places
+      .map((p) => ({
+        ...p,
+        _distKm:
+          state.userCoords && typeof p.lat === "number" && typeof p.lng === "number"
+            ? haversineKm(state.userCoords.lat, state.userCoords.lng, p.lat, p.lng)
+            : null,
+        _openNow: isOpenNow(p),
+      }))
+      .filter((p) => {
+        if (state.region !== "all" && p.region !== state.region) return false;
+        if (state.district !== "all" && p.district !== state.district) return false;
+        if (state.category !== "all" && p.category !== state.category) return false;
+        if (state.verifiedOnly && p.status !== "verified") return false;
+        if (state.favoritesOnly && !state.favorites.has(p.id)) return false;
+        if (state.openNowOnly && p._openNow !== true) return false;
+        if (state.mapBounds && typeof p.lat === "number" && typeof p.lng === "number") {
+          if (!state.mapBounds.contains([p.lat, p.lng])) return false;
+        }
+
+        for (const rule of state.rules) {
+          if (!Array.isArray(p.rules) || !p.rules.includes(rule)) return false;
+        }
+
+        if (q) {
+          const haystack = [
+            p.name,
+            p.nameEn,
+            p.region,
+            p.district,
+            p.mtr,
+            p.address,
+            p.category,
+            p.source,
+            p.ruleNote,
+            p.facilitiesNote,
+            ...(p.tags || []),
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+    if (state.sortMode === "distance" && state.userCoords) {
+      list.sort((a, b) => (a._distKm ?? 9999) - (b._distKm ?? 9999));
+    } else {
+      list.sort((a, b) => {
+        const score = (x) =>
+          x.source === "精選核實"
+            ? 3
+            : x.source === "大眾報料"
+              ? 2.5
+              : x.source === "食環署官方名單"
+                ? 2
+                : x.source === "康文署官方數據"
+                  ? 1
+                  : 0;
+        const diff = score(b) - score(a);
+        if (diff !== 0) return diff;
+        return String(b.lastVerified || "").localeCompare(String(a.lastVerified || ""));
+      });
+    }
+
+    return list;
+  }
+
+  function renderList(filtered) {
+    resultsCountEl.textContent = `${filtered.length} 個地點`;
+    mobileCountEl.textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      placesListEl.innerHTML = `
+        <div class="empty-state">
+          <h3>搵唔到符合條件嘅地點</h3>
+          <p>試下放寬篩選條件，或者按右上角「報料」新增你知道嘅寵物友善地方。</p>
+        </div>
+      `;
+      return;
+    }
+
+    const slice = filtered.slice(0, state.visibleLimit);
+    const cardsHtml = slice
+      .map((p) => {
+        const status = STATUS_META[p.status] || STATUS_META.verified;
+        const isFav = state.favorites.has(p.id);
+        const shortDate = formatShortDate(p.lastVerified);
+        const rulesHtml = (p.rules || [])
+          .slice(0, 5)
+          .map((r) => `<span class="rule-tag">${RULE_LABELS[r] || escapeHtml(r)}</span>`)
+          .join("");
+        const distHtml =
+          p._distKm != null ? ` · <span class="distance-tag">${formatDistance(p._distKm)}</span>` : "";
+        const openHtml =
+          p._openNow === true
+            ? `<span class="open-text-open">營業中</span>`
+            : p._openNow === false
+              ? `<span class="open-text-closed">休息中</span>`
+              : "";
+
+        return `
+          <article class="place-card" data-id="${escapeHtml(p.id)}">
+            <div class="card-top">
+              <h3 class="card-title">${escapeHtml(p.name)}</h3>
+              <button
+                class="fav-btn ${isFav ? "saved" : ""}"
+                type="button"
+                data-fav-id="${escapeHtml(p.id)}"
+                aria-label="${isFav ? "取消收藏" : "加入收藏"}"
+              >${isFav ? ICONS.bookmarkFilled : ICONS.bookmark}</button>
+            </div>
+            <div class="card-meta-row">
+              <span class="card-location">${escapeHtml(p.district)} · ${escapeHtml(p.category)}${distHtml}</span>
+              <span class="status-inline">
+                <i class="dot ${status.dotCls}"></i>
+                <span>${openHtml || status.label} · ${escapeHtml(shortDate)}</span>
+              </span>
+            </div>
+            <div class="rules-row">${rulesHtml}</div>
+            <p class="card-note">${escapeHtml(p.ruleNote)}</p>
+            <div class="card-footer">
+              ${p.mtr ? `<span class="card-mtr">${ICONS.transit}<span>${escapeHtml(p.mtr)}</span></span>` : `<span>${escapeHtml(p.price || p.hours || "")}</span>`}
+              ${p.source ? `<span class="source-tag">${escapeHtml(p.source)}</span>` : ""}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    const remaining = filtered.length - slice.length;
+    const loadMoreHtml =
+      remaining > 0
+        ? `<div class="load-more-wrap"><button id="loadMoreBtn" class="btn btn-outline" type="button">載入更多（餘下 ${remaining} 個地點）</button></div>`
+        : "";
+
+    placesListEl.innerHTML = cardsHtml + loadMoreHtml;
+
+    placesListEl.querySelectorAll(".place-card").forEach((card) => {
+      const id = card.dataset.id;
+      card.addEventListener("click", () => openDetail(id));
+      card.addEventListener("mouseenter", () => setMarkerHover(id, true));
+      card.addEventListener("mouseleave", () => setMarkerHover(id, false));
+    });
+
+    placesListEl.querySelectorAll("[data-fav-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => toggleFavorite(btn.dataset.favId, e));
+    });
+
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", () => {
+        state.visibleLimit += PAGE_SIZE;
+        renderList(filtered);
+      });
+    }
+  }
+
+  function renderMap(filtered) {
+    if (!map || !markersLayer) return;
+    markersLayer.clearLayers();
+    markersById.clear();
+
+    const markers = [];
+    filtered.forEach((p) => {
+      if (typeof p.lat !== "number" || typeof p.lng !== "number") return;
+      const statusCls = STATUS_META[p.status] ? p.status : "verified";
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="map-pin ${statusCls}"></div>`,
+        iconSize: [15, 15],
+        iconAnchor: [7.5, 7.5],
+        popupAnchor: [0, -10],
+      });
+
+      const marker = L.marker([p.lat, p.lng], { icon });
+      const distText = p._distKm != null ? ` · ${formatDistance(p._distKm)}` : "";
+      marker.bindPopup(`
+        <div style="min-width:195px;">
+          <div class="popup-title">${escapeHtml(p.name)}</div>
+          <div class="popup-meta">${escapeHtml(p.district)} · ${escapeHtml(p.category)}${distText}</div>
+          <button
+            class="popup-btn"
+            type="button"
+            onclick="window.__openPawDetail('${escapeHtml(p.id)}')"
+          >查看詳情</button>
+        </div>
+      `);
+      markers.push(marker);
+      markersById.set(p.id, marker);
+    });
+
+    if (typeof markersLayer.addLayers === "function") {
+      markersLayer.addLayers(markers);
+    } else {
+      markers.forEach((m) => m.addTo(markersLayer));
+    }
+  }
+
+  function render() {
+    const filtered = getFilteredPlaces();
+    renderList(filtered);
+    renderMap(filtered);
+  }
+
+  function openDetail(placeId) {
+    const p = state.places.find((item) => item.id === placeId);
+    if (!p) return;
+
+    const status = STATUS_META[p.status] || STATUS_META.verified;
+    const openNow = isOpenNow(p);
+    const isFav = state.favorites.has(p.id);
+    const rulesHtml = (p.rules || [])
+      .map((r) => `<span class="rule-tag">${RULE_LABELS[r] || escapeHtml(r)}</span>`)
+      .join("");
+    const mapsQuery = encodeURIComponent(`${p.name} ${p.address}`);
+    const distKm =
+      state.userCoords && typeof p.lat === "number" && typeof p.lng === "number"
+        ? haversineKm(state.userCoords.lat, state.userCoords.lng, p.lat, p.lng)
+        : null;
+    const telHref = p.phone ? `tel:${String(p.phone).replace(/[^\d+]/g, "")}` : "";
+    const shareUrl = `${window.location.origin}/?place=${encodeURIComponent(p.id)}`;
+
+    // Find other places in the same building / within 55m
+    const nearbySameBuilding = state.places
+      .filter(
+        (other) =>
+          other.id !== p.id &&
+          typeof other.lat === "number" &&
+          typeof other.lng === "number" &&
+          haversineKm(p.lat, p.lng, other.lat, other.lng) <= 0.055
+      )
+      .slice(0, 12);
+
+    const nearbyHtml =
+      nearbySameBuilding.length > 0
+        ? `
+        <div class="nearby-group-box">
+          <h4>同棟商場 / 附近 50 米內其他好去處（${nearbySameBuilding.length}）</h4>
+          <div class="nearby-list">
+            ${nearbySameBuilding
+              .map(
+                (n) => `
+              <button class="nearby-item" type="button" data-open-id="${escapeHtml(n.id)}">
+                <span class="nearby-item-name">${escapeHtml(n.name)}</span>
+                <span class="nearby-item-cat">${escapeHtml(n.category)}</span>
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+        : "";
+
+    detailBody.innerHTML = `
+      <div class="detail-header">
+        <h2 id="detailTitle">${escapeHtml(p.name)}</h2>
+        ${p.nameEn ? `<p class="detail-en">${escapeHtml(p.nameEn)}</p>` : ""}
+        <div class="detail-status-line">
+          <span class="status-inline">
+            <i class="dot ${status.dotCls}"></i>
+            <span>${status.label}</span>
+          </span>
+          ${openNow === true ? `<span class="detail-sep">·</span><span class="open-text-open">目前開放 / 營業中</span>` : openNow === false ? `<span class="detail-sep">·</span><span class="open-text-closed">目前休息</span>` : ""}
+          <span class="detail-sep">·</span>
+          <span>${escapeHtml(p.category)}</span>
+          ${distKm != null ? `<span class="detail-sep">·</span><span class="distance-tag">距離 ${formatDistance(distKm)}</span>` : ""}
+          ${p.source ? `<span class="source-tag">${escapeHtml(p.source)}</span>` : ""}
+        </div>
+      </div>
+
+      <div class="rules-row">${rulesHtml}</div>
+
+      <p class="detail-note">${escapeHtml(p.ruleNote)}</p>
+      ${p.facilitiesNote ? `<p class="detail-facilities">設施與貼士：${escapeHtml(p.facilitiesNote)}</p>` : ""}
+
+      <div class="detail-info-grid">
+        <div class="detail-info-item">
+          <div class="detail-info-main">${ICONS.pin}<span>${escapeHtml(p.address)}</span></div>
+          <button id="copyAddrBtn" class="inline-action-btn" type="button">複製</button>
+        </div>
+        ${p.mtr ? `<div class="detail-info-item"><div class="detail-info-main">${ICONS.transit}<span>${escapeHtml(p.mtr)}</span></div></div>` : ""}
+        <div class="detail-info-item"><div class="detail-info-main">${ICONS.clock}<span>${escapeHtml(p.hours || "請向商戶查詢")}</span></div></div>
+        ${p.price ? `<div class="detail-info-item"><div class="detail-info-main">${ICONS.wallet}<span>${escapeHtml(p.price)}</span></div></div>` : ""}
+        ${p.phone ? `<div class="detail-info-item"><div class="detail-info-main">${ICONS.phone}<a href="${telHref}">${escapeHtml(p.phone)}</a></div><a class="inline-action-btn" href="${telHref}" style="text-decoration:none;">致電</a></div>` : ""}
+      </div>
+
+      <div class="detail-actions">
+        <a
+          class="btn btn-primary"
+          href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Google Maps 導航</span>
+          ${ICONS.external}
+        </a>
+        <button id="detailCenterBtn" class="btn btn-outline" type="button">在地圖顯示</button>
+        <button id="detailFavBtn" class="btn btn-outline ${isFav ? "active-fav" : ""}" type="button">
+          ${isFav ? ICONS.bookmarkFilled : ICONS.bookmark}
+          <span>${isFav ? "已收藏" : "收藏"}</span>
+        </button>
+        <button id="detailShareBtn" class="btn btn-outline" type="button">
+          ${ICONS.share}
+          <span>分享</span>
+        </button>
+      </div>
+
+      <div class="report-box">
+        <h4>回報最新狀況（更新於 ${escapeHtml(p.lastVerified || "近期")}，${p.reportsCount || 1} 次回報）</h4>
+        <div class="report-btns">
+          <button class="report-btn" type="button" data-report-status="verified">
+            <i class="dot dot-verified"></i>依然友善
+          </button>
+          <button class="report-btn" type="button" data-report-status="changed">
+            <i class="dot dot-changed"></i>政策有變
+          </button>
+          <button class="report-btn" type="button" data-report-status="closed">
+            <i class="dot dot-closed"></i>已結業 / 不再歡迎
+          </button>
+        </div>
+        <input
+          id="reportNoteInput"
+          class="report-note-input"
+          type="text"
+          placeholder="補充說明（選填，例如：改為只限露天座位、可借寵物車）"
+        />
+      </div>
+
+      ${nearbyHtml}
+
+      <div class="comments-box">
+        <h4>用家短評與貼士</h4>
+        <form id="commentForm" class="comment-form">
+          <div class="comment-form-row">
+            <input id="commentAuthor" class="comment-input" type="text" placeholder="暱稱（選填）" maxlength="30" />
+            <input id="commentContent" class="comment-input" type="text" placeholder="分享真實體驗或泊車/訂位貼士..." maxlength="300" required />
+            <button class="btn btn-primary btn-sm" type="submit">發布</button>
+          </div>
+        </form>
+        <div id="commentsList" class="comments-list">
+          <p style="font-size:12px;color:var(--text-muted);margin:0;">載入中...</p>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("copyAddrBtn").addEventListener("click", () => {
+      copyText(p.address, "已複製地址");
+    });
+
+    document.getElementById("detailShareBtn").addEventListener("click", () => {
+      copyText(shareUrl, "已複製分享連結");
+    });
+
+    document.getElementById("detailFavBtn").addEventListener("click", () => {
+      toggleFavorite(p.id);
+      openDetail(p.id);
+    });
+
+    document.getElementById("detailCenterBtn").addEventListener("click", () => {
+      detailModal.classList.add("hidden");
+      setMobileView("map");
+      if (map) {
+        map.setView([p.lat, p.lng], 17, { animate: true });
+        const marker = markersById.get(p.id);
+        if (marker) {
+          setTimeout(() => {
+            if (typeof markersLayer.zoomToShowLayer === "function") {
+              markersLayer.zoomToShowLayer(marker, () => marker.openPopup());
+            } else {
+              marker.openPopup();
+            }
+          }, 260);
+        }
+      }
+    });
+
+    detailBody.querySelectorAll("[data-open-id]").forEach((btn) => {
+      btn.addEventListener("click", () => openDetail(btn.dataset.openId));
+    });
+
+    detailBody.querySelectorAll("[data-report-status]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const reportStatus = btn.dataset.reportStatus;
+        const note = document.getElementById("reportNoteInput").value.trim();
+        await submitStatusReport(p.id, reportStatus, note);
+      });
+    });
+
+    loadComments(p.id);
+
+    const commentForm = document.getElementById("commentForm");
+    if (commentForm) {
+      commentForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const author = document.getElementById("commentAuthor").value.trim();
+        const content = document.getElementById("commentContent").value.trim();
+        if (!content) return;
+        try {
+          const res = await fetch(`/api/places/${encodeURIComponent(p.id)}/comments`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ author, content }),
+          });
+          if (!res.ok) throw new Error("Failed");
+          document.getElementById("commentContent").value = "";
+          await loadComments(p.id);
+          showToast("已發布短評");
+        } catch {
+          showToast("發布失敗，請稍後再試");
+        }
+      });
+    }
+
+    history.replaceState(null, "", `?place=${encodeURIComponent(p.id)}`);
+    detailModal.classList.remove("hidden");
+  }
+
+  async function loadComments(placeId) {
+    const listEl = document.getElementById("commentsList");
+    if (!listEl) return;
+    try {
+      const res = await fetch(`/api/places/${encodeURIComponent(placeId)}/comments`);
+      const data = await res.json();
+      const comments = data.comments || [];
+      if (comments.length === 0) {
+        listEl.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin:0;">暫時未有短評，歡迎成為第一位分享體驗嘅主人。</p>`;
+        return;
+      }
+      listEl.innerHTML = comments
+        .map(
+          (c) => `
+          <div class="comment-item">
+            <div class="comment-meta">
+              <span class="comment-author">${escapeHtml(c.author)}</span>
+              <span>${escapeHtml(c.createdAt)}</span>
+            </div>
+            <p class="comment-body">${escapeHtml(c.content)}</p>
+          </div>
+        `
+        )
+        .join("");
+    } catch {
+      listEl.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin:0;">未能載入短評</p>`;
+    }
+  }
+
+  window.__openPawDetail = openDetail;
+
+  async function submitStatusReport(placeId, status, note) {
+    try {
+      const res = await fetch(`/api/places/${encodeURIComponent(placeId)}/report`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status, note }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      const data = await res.json();
+      const idx = state.places.findIndex((p) => p.id === placeId);
+      if (idx !== -1 && data.place) {
+        state.places[idx] = data.place;
+      }
+      render();
+      openDetail(placeId);
+      showToast("多謝回報，資料已更新");
+    } catch {
+      showToast("回報失敗，請稍後再試");
+    }
+  }
+
+  function setMobileView(view) {
+    state.mobileView = view;
+    if (view === "map") {
+      listPane.classList.add("mobile-hidden");
+      mapPane.classList.remove("mobile-hidden");
+      showListBtn.classList.remove("active");
+      showMapBtn.classList.add("active");
+      setTimeout(() => map && map.invalidateSize(), 60);
+    } else {
+      mapPane.classList.add("mobile-hidden");
+      listPane.classList.remove("mobile-hidden");
+      showMapBtn.classList.remove("active");
+      showListBtn.classList.add("active");
+    }
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.add("hidden");
+    if (id === "detailModal" && (window.location.search.includes("place=") || window.location.hash.startsWith("#place="))) {
+      history.replaceState(null, "", window.location.pathname);
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".chip[data-filter]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const group = chip.dataset.filter;
+        const val = chip.dataset.value;
+        state[group] = val;
+        if (group === "region") {
+          state.district = "all";
+          populateDistrictSelect();
+        }
+        state.visibleLimit = PAGE_SIZE;
+        document.querySelectorAll(`.chip[data-filter="${group}"]`).forEach((c) => {
+          c.classList.toggle("active", c.dataset.value === val);
+        });
+        render();
+      });
+    });
+
+    if (districtSelect) {
+      districtSelect.addEventListener("change", () => {
+        state.district = districtSelect.value;
+        state.visibleLimit = PAGE_SIZE;
+        districtSelect.classList.toggle("is-filtered", state.district !== "all");
+        render();
+      });
+    }
+
+    document.querySelectorAll(".chip[data-rule]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const rule = chip.dataset.rule;
+        state.visibleLimit = PAGE_SIZE;
+        if (state.rules.has(rule)) {
+          state.rules.delete(rule);
+          chip.classList.remove("active");
+        } else {
+          state.rules.add(rule);
+          chip.classList.add("active");
+        }
+        render();
+      });
+    });
+
+    document.querySelectorAll(".chip[data-open-now]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.openNowOnly = !state.openNowOnly;
+        state.visibleLimit = PAGE_SIZE;
+        chip.classList.toggle("active", state.openNowOnly);
+        render();
+      });
+    });
+
+    document.querySelectorAll(".chip[data-status-only]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.verifiedOnly = !state.verifiedOnly;
+        state.visibleLimit = PAGE_SIZE;
+        chip.classList.toggle("active", state.verifiedOnly);
+        render();
+      });
+    });
+
+    favFilterBtn.addEventListener("click", () => {
+      state.favoritesOnly = !state.favoritesOnly;
+      state.visibleLimit = PAGE_SIZE;
+      favFilterBtn.classList.toggle("active-fav", state.favoritesOnly);
+      favFilterBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
+      render();
+    });
+
+    sortToggleBtn.addEventListener("click", () => {
+      if (!state.userCoords) return;
+      state.sortMode = state.sortMode === "distance" ? "default" : "distance";
+      sortLabel.textContent = state.sortMode === "distance" ? "按距離" : "按最新核實";
+      render();
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+      state.visibleLimit = PAGE_SIZE;
+      clearSearchBtn.classList.toggle("hidden", !state.search);
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      state.visibleLimit = PAGE_SIZE;
+      clearSearchBtn.classList.add("hidden");
+      render();
+    });
+
+    function updateUserPosition(pos, recenter = false) {
+      const { latitude, longitude, accuracy } = pos.coords;
+      state.userCoords = { lat: latitude, lng: longitude, accuracy };
+      if (state.sortMode === "default") {
+        state.sortMode = "distance";
+      }
+      locateBtn.classList.add("is-located");
+      if (mapGpsBtn) mapGpsBtn.classList.add("is-tracking");
+      sortToggleBtn.classList.remove("hidden");
+      sortLabel.textContent = state.sortMode === "distance" ? "按距離" : "按最新核實";
+
+      if (map) {
+        if (userAccuracyCircle) map.removeLayer(userAccuracyCircle);
+        if (userMarker) map.removeLayer(userMarker);
+
+        if (accuracy && accuracy < 3000) {
+          userAccuracyCircle = L.circle([latitude, longitude], {
+            radius: accuracy,
+            color: "#2563EB",
+            weight: 1,
+            fillColor: "#3B82F6",
+            fillOpacity: 0.12,
+            interactive: false,
+          }).addTo(map);
+        }
+
+        userMarker = L.circleMarker([latitude, longitude], {
+          radius: 7,
+          color: "#FFFFFF",
+          weight: 2.5,
+          fillColor: "#2563EB",
+          fillOpacity: 1,
+        })
+          .addTo(map)
+          .bindPopup(`你目前的位置（誤差約 ${Math.round(accuracy || 0)} m）`);
+
+        if (recenter) {
+          map.setView([latitude, longitude], 15, { animate: true });
+        }
+      }
+      render();
+    }
+
+    function stopGpsTracking() {
+      if (state.gpsWatchId != null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(state.gpsWatchId);
+        state.gpsWatchId = null;
+      }
+      if (mapGpsBtn) mapGpsBtn.classList.remove("is-tracking");
+      locateBtn.classList.remove("is-located");
+      showToast("已停止即時 GPS 追蹤");
+    }
+
+    function startGpsTracking(switchToMap = false) {
+      if (!navigator.geolocation) {
+        showToast("瀏覽器不支援 GPS 定位功能");
+        return;
+      }
+      if (switchToMap && window.innerWidth <= 860) {
+        setMobileView("map");
+      }
+      if (state.gpsWatchId != null) {
+        // Already tracking: re-center map on current coords or stop if clicked from map button
+        if (state.userCoords && map) {
+          map.setView([state.userCoords.lat, state.userCoords.lng], 15, { animate: true });
+          showToast("已置中至你目前位置");
+        }
+        return;
+      }
+
+      showToast("正在啟動高精度 GPS 定位...");
+      state.gpsCenteredOnce = false;
+      state.gpsWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const firstFix = !state.gpsCenteredOnce;
+          state.gpsCenteredOnce = true;
+          updateUserPosition(pos, firstFix);
+          if (firstFix) {
+            showToast("GPS 已定位，清單已按距離排序");
+          }
+        },
+        (err) => {
+          stopGpsTracking();
+          if (err && err.code === 1) {
+            showToast("請喺瀏覽器允許「位置」權限以使用 GPS");
+          } else {
+            showToast("未能取得 GPS 訊號，請檢查定位設定");
+          }
+        },
+        { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+      );
+    }
+
+    locateBtn.addEventListener("click", () => startGpsTracking(false));
+
+    if (mapGpsBtn) {
+      mapGpsBtn.addEventListener("click", () => {
+        if (state.gpsWatchId != null) {
+          stopGpsTracking();
+        } else {
+          startGpsTracking(true);
+        }
+      });
+    }
+
+    showListBtn.addEventListener("click", () => setMobileView("list"));
+    showMapBtn.addEventListener("click", () => setMobileView("map"));
+
+    document.querySelectorAll("[data-close]").forEach((el) => {
+      el.addEventListener("click", () => closeModal(el.dataset.close));
+    });
+
+    openSubmitBtn.addEventListener("click", () => {
+      submitModal.classList.remove("hidden");
+    });
+
+    if (openTransitBtn) {
+      openTransitBtn.addEventListener("click", () => {
+        document.getElementById("transitModal").classList.remove("hidden");
+      });
+    }
+
+    if (searchAreaBtn) {
+      searchAreaBtn.addEventListener("click", () => {
+        if (!map) return;
+        state.mapBounds = map.getBounds();
+        state.visibleLimit = PAGE_SIZE;
+        searchAreaBtn.classList.add("hidden");
+        if (clearAreaBtn) clearAreaBtn.classList.remove("hidden");
+        render();
+        showToast("已篩選地圖顯示範圍內地點");
+      });
+    }
+
+    if (clearAreaBtn) {
+      clearAreaBtn.addEventListener("click", () => {
+        state.mapBounds = null;
+        state.visibleLimit = PAGE_SIZE;
+        clearAreaBtn.classList.add("hidden");
+        if (searchAreaBtn) searchAreaBtn.classList.add("hidden");
+        render();
+        showToast("已重設地圖範圍限制");
+      });
+    }
+
+    submitForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(submitForm);
+      const payload = {
+        name: fd.get("name"),
+        region: fd.get("region"),
+        district: fd.get("district"),
+        category: fd.get("category"),
+        price: fd.get("price"),
+        mtr: fd.get("mtr"),
+        address: fd.get("address"),
+        hours: fd.get("hours"),
+        phone: fd.get("phone"),
+        rules: fd.getAll("rules"),
+        ruleNote: fd.get("ruleNote"),
+        facilitiesNote: fd.get("facilitiesNote"),
+      };
+
+      try {
+        const res = await fetch("/api/places", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || "提交失敗");
+          return;
+        }
+        state.places.unshift(data.place);
+        submitForm.reset();
+        closeModal("submitModal");
+        render();
+        showToast("已新增報料地點，多謝分享");
+      } catch {
+        showToast("提交失敗，請檢查連線");
+      }
+    });
+  }
+
+  async function loadPlaces() {
+    try {
+      const res = await fetch("/api/places");
+      const data = await res.json();
+      state.places = data.places || [];
+    } catch {
+      showToast("載入資料失敗");
+      state.places = [];
+    }
+    populateDistrictSelect();
+    render();
+
+    // Auto-open shared place link (?place=<id> or #place=<id>)
+    const qsId = new URLSearchParams(window.location.search).get("place");
+    const hashId = window.location.hash.startsWith("#place=")
+      ? decodeURIComponent(window.location.hash.slice(7))
+      : null;
+    const targetId = qsId || hashId;
+    if (targetId && state.places.some((p) => p.id === targetId)) {
+      openDetail(targetId);
+    }
+  }
+
+  initMap();
+  saveFavorites();
+  bindEvents();
+  if (window.innerWidth <= 860) {
+    setMobileView("list");
+  }
+  loadPlaces();
+})();

@@ -523,7 +523,7 @@
         ? haversineKm(state.userCoords.lat, state.userCoords.lng, p.lat, p.lng)
         : null;
     const telHref = p.phone ? `tel:${String(p.phone).replace(/[^\d+]/g, "")}` : "";
-    const shareUrl = `${window.location.origin}/?place=${encodeURIComponent(p.id)}`;
+    const shareUrl = `${window.location.origin}${window.location.pathname}?place=${encodeURIComponent(p.id)}`;
 
     // Find other places in the same building / within 55m
     const nearbySameBuilding = state.places
@@ -712,7 +712,23 @@
           await loadComments(p.id);
           showToast("已發布短評");
         } catch {
-          showToast("發布失敗，請稍後再試");
+          // Static / GitHub Pages fallback
+          const key = `pawmap_hk_comments_${p.id}`;
+          const localComments = JSON.parse(localStorage.getItem(key) || "[]");
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, "0");
+          const createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          localComments.unshift({
+            id: `local-${Date.now()}`,
+            placeId: p.id,
+            author: author || "熱心主人",
+            content,
+            createdAt,
+          });
+          localStorage.setItem(key, JSON.stringify(localComments));
+          document.getElementById("commentContent").value = "";
+          await loadComments(p.id);
+          showToast("已發布短評（儲存在本機）");
         }
       });
     }
@@ -724,30 +740,32 @@
   async function loadComments(placeId) {
     const listEl = document.getElementById("commentsList");
     if (!listEl) return;
+    let comments = [];
     try {
       const res = await fetch(`/api/places/${encodeURIComponent(placeId)}/comments`);
+      if (!res.ok) throw new Error("No API");
       const data = await res.json();
-      const comments = data.comments || [];
-      if (comments.length === 0) {
-        listEl.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin:0;">暫時未有短評，歡迎成為第一位分享體驗嘅主人。</p>`;
-        return;
-      }
-      listEl.innerHTML = comments
-        .map(
-          (c) => `
-          <div class="comment-item">
-            <div class="comment-meta">
-              <span class="comment-author">${escapeHtml(c.author)}</span>
-              <span>${escapeHtml(c.createdAt)}</span>
-            </div>
-            <p class="comment-body">${escapeHtml(c.content)}</p>
-          </div>
-        `
-        )
-        .join("");
+      comments = data.comments || [];
     } catch {
-      listEl.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin:0;">未能載入短評</p>`;
+      comments = JSON.parse(localStorage.getItem(`pawmap_hk_comments_${placeId}`) || "[]");
     }
+    if (comments.length === 0) {
+      listEl.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin:0;">暫時未有短評，歡迎成為第一位分享體驗嘅主人。</p>`;
+      return;
+    }
+    listEl.innerHTML = comments
+      .map(
+        (c) => `
+        <div class="comment-item">
+          <div class="comment-meta">
+            <span class="comment-author">${escapeHtml(c.author)}</span>
+            <span>${escapeHtml(c.createdAt)}</span>
+          </div>
+          <p class="comment-body">${escapeHtml(c.content)}</p>
+        </div>
+      `
+      )
+      .join("");
   }
 
   window.__openPawDetail = openDetail;
@@ -769,7 +787,29 @@
       openDetail(placeId);
       showToast("多謝回報，資料已更新");
     } catch {
-      showToast("回報失敗，請稍後再試");
+      // Static / GitHub Pages fallback
+      const idx = state.places.findIndex((p) => p.id === placeId);
+      if (idx !== -1) {
+        const p = { ...state.places[idx] };
+        p.status = status;
+        p.lastVerified = new Date().toISOString().slice(0, 10);
+        p.reportsCount = (p.reportsCount || 1) + 1;
+        if (note) {
+          p.ruleNote = status === "changed" ? `【最新回報】${note}（${p.ruleNote}）` : note;
+        }
+        state.places[idx] = p;
+        const savedReports = JSON.parse(localStorage.getItem("pawmap_hk_local_reports") || "{}");
+        savedReports[placeId] = {
+          status: p.status,
+          lastVerified: p.lastVerified,
+          reportsCount: p.reportsCount,
+          ruleNote: p.ruleNote,
+        };
+        localStorage.setItem("pawmap_hk_local_reports", JSON.stringify(savedReports));
+        render();
+        openDetail(placeId);
+        showToast("已更新狀態（儲存在本機）");
+      }
     }
   }
 
@@ -1066,20 +1106,81 @@
         render();
         showToast("已新增報料地點，多謝分享");
       } catch {
-        showToast("提交失敗，請檢查連線");
+        // Static / GitHub Pages fallback
+        const regionCoords = {
+          港島: [22.2793, 114.1628],
+          九龍: [22.3193, 114.1694],
+          新界: [22.3820, 114.1912],
+        };
+        const [lat, lng] = regionCoords[payload.region] || [22.3193, 114.1694];
+        const newPlace = {
+          id: `local-${Date.now().toString(36)}`,
+          name: payload.name,
+          nameEn: "",
+          region: payload.region,
+          district: payload.district,
+          mtr: payload.mtr || "",
+          category: payload.category,
+          address: payload.address,
+          lat,
+          lng,
+          hours: payload.hours || "請向商戶查詢",
+          phone: payload.phone || "",
+          status: "verified",
+          lastVerified: new Date().toISOString().slice(0, 10),
+          source: "大眾報料",
+          price: payload.price || "",
+          rules: payload.rules.length ? payload.rules : ["outdoor"],
+          ruleNote: payload.ruleNote || "由熱心毛孩主人最新報料。",
+          facilitiesNote: payload.facilitiesNote || "",
+          tags: ["新報料", payload.district],
+          reportsCount: 1,
+        };
+        const localAdded = JSON.parse(localStorage.getItem("pawmap_hk_local_places") || "[]");
+        localAdded.unshift(newPlace);
+        localStorage.setItem("pawmap_hk_local_places", JSON.stringify(localAdded));
+        state.places.unshift(newPlace);
+        submitForm.reset();
+        closeModal("submitModal");
+        render();
+        showToast("已新增報料地點（儲存在本機）");
       }
     });
   }
 
   async function loadPlaces() {
+    let loaded = false;
     try {
       const res = await fetch("/api/places");
-      const data = await res.json();
-      state.places = data.places || [];
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.places)) {
+          state.places = data.places;
+          loaded = true;
+        }
+      }
     } catch {
-      showToast("載入資料失敗");
-      state.places = [];
+      // Fallback to static JSON for GitHub Pages
     }
+
+    if (!loaded) {
+      try {
+        const res = await fetch("./data/places.json");
+        const data = await res.json();
+        state.places = Array.isArray(data) ? data : data.places || [];
+      } catch {
+        showToast("載入資料失敗");
+        state.places = [];
+      }
+      // Merge locally saved places & reports in static mode
+      const localAdded = JSON.parse(localStorage.getItem("pawmap_hk_local_places") || "[]");
+      if (localAdded.length) {
+        state.places = [...localAdded, ...state.places];
+      }
+      const localReports = JSON.parse(localStorage.getItem("pawmap_hk_local_reports") || "{}");
+      state.places = state.places.map((p) => (localReports[p.id] ? { ...p, ...localReports[p.id] } : p));
+    }
+
     populateDistrictSelect();
     render();
 

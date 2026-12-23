@@ -2,7 +2,7 @@
   "name": "PawMap HK — 香港寵物友善地圖",
   "short_name": "PawMap HK",
   "description": "香港寵物友善餐廳、商場、公園即時指南",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#18181B",

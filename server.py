@@ -52,7 +52,7 @@ class PawMapHandler(SimpleHTTPRequestHandler):
 
     def _read_json_body(self):
         length = int(self.headers.get("Content-Length", "0"))
-        if length <= 0 or length > 1_000_000:
+        if length <= 0 or length > 3_000_000:
             return None
         raw = self.rfile.read(length)
         return json.loads(raw.decode("utf-8"))
@@ -98,6 +98,13 @@ class PawMapHandler(SimpleHTTPRequestHandler):
             if len(parts) == 4:
                 place_id = parts[2]
                 self._send_json(200, {"comments": db.list_comments(place_id)})
+                return
+
+        if parsed.path.startswith("/api/places/") and parsed.path.endswith("/photos"):
+            parts = parsed.path.strip("/").split("/")
+            if len(parts) == 4:
+                place_id = parts[2]
+                self._send_json(200, {"photos": db.list_photos(place_id)})
                 return
 
         super().do_GET()
@@ -200,6 +207,32 @@ class PawMapHandler(SimpleHTTPRequestHandler):
                 self._send_json(404, {"error": "Place not found"})
                 return
             self._send_json(201, {"comment": comment})
+            return
+
+        if parsed.path.startswith("/api/places/") and parsed.path.endswith("/photos"):
+            parts = parsed.path.strip("/").split("/")
+            if len(parts) != 4:
+                self._send_json(404, {"error": "Not found"})
+                return
+            place_id = parts[2]
+            try:
+                data = self._read_json_body() or {}
+            except Exception:
+                self._send_json(400, {"error": "Invalid JSON"})
+                return
+
+            author = (data.get("author") or "熱心主人").strip()[:40]
+            caption = (data.get("caption") or "").strip()[:120]
+            data_url = (data.get("dataUrl") or "").strip()
+            if not data_url.startswith("data:image/"):
+                self._send_json(400, {"error": "請上載有效圖片檔案"})
+                return
+
+            photo = db.add_photo(place_id, author, caption, data_url)
+            if not photo:
+                self._send_json(404, {"error": "Place not found"})
+                return
+            self._send_json(201, {"photo": photo})
             return
 
         self._send_json(404, {"error": "Not found"})

@@ -178,6 +178,47 @@
     document.body.removeChild(ta);
   }
 
+  function compressImageFile(file, maxDim = 900, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Read failed"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Decode failed"));
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function openLightbox(src, caption = "") {
+    const lb = document.getElementById("lightboxModal");
+    const img = document.getElementById("lightboxImg");
+    const cap = document.getElementById("lightboxCaption");
+    if (!lb || !img) return;
+    img.src = src;
+    if (cap) cap.textContent = caption;
+    lb.classList.remove("hidden");
+  }
+
   function saveFavorites() {
     localStorage.setItem("pawmap_hk_favs", JSON.stringify([...state.favorites]));
     favCountEl.textContent = state.favorites.size;
@@ -634,6 +675,20 @@
 
       ${nearbyHtml}
 
+      <div class="photos-box">
+        <div class="photos-header">
+          <h4>用家實拍相片</h4>
+          <button id="triggerPhotoUploadBtn" class="btn btn-outline btn-sm" type="button">上載相片</button>
+          <input id="detailPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+        </div>
+        <div class="photo-upload-row">
+          <input id="photoCaptionInput" class="comment-input" type="text" placeholder="相片說明（選填，例如：露天座位、毛孩餐單）" maxlength="80" style="width:100%;" />
+        </div>
+        <div id="photosGrid" class="photos-grid">
+          <p style="font-size:12px;color:var(--text-muted);margin:0;grid-column:1/-1;">載入中...</p>
+        </div>
+      </div>
+
       <div class="comments-box">
         <h4>用家短評與貼士</h4>
         <form id="commentForm" class="comment-form">
@@ -692,7 +747,36 @@
       });
     });
 
+    loadPhotos(p.id);
     loadComments(p.id);
+
+    const triggerPhotoBtn = document.getElementById("triggerPhotoUploadBtn");
+    const detailPhotoInput = document.getElementById("detailPhotoInput");
+    if (triggerPhotoBtn && detailPhotoInput) {
+      triggerPhotoBtn.addEventListener("click", () => detailPhotoInput.click());
+      detailPhotoInput.addEventListener("change", async () => {
+        const files = [...(detailPhotoInput.files || [])].slice(0, 5);
+        if (!files.length) return;
+        const caption = (document.getElementById("photoCaptionInput")?.value || "").trim();
+        showToast("正在處理並上載相片...");
+        let uploaded = 0;
+        for (const file of files) {
+          try {
+            const dataUrl = await compressImageFile(file);
+            await savePhotoForPlace(p.id, "熱心主人", caption, dataUrl);
+            uploaded += 1;
+          } catch {
+            // Skip invalid image
+          }
+        }
+        detailPhotoInput.value = "";
+        if (document.getElementById("photoCaptionInput")) {
+          document.getElementById("photoCaptionInput").value = "";
+        }
+        await loadPhotos(p.id);
+        showToast(uploaded > 0 ? `已上載 ${uploaded} 張相片` : "相片上載失敗");
+      });
+    }
 
     const commentForm = document.getElementById("commentForm");
     if (commentForm) {
@@ -735,6 +819,69 @@
 
     history.replaceState(null, "", `?place=${encodeURIComponent(p.id)}`);
     detailModal.classList.remove("hidden");
+  }
+
+  async function savePhotoForPlace(placeId, author, caption, dataUrl) {
+    try {
+      const res = await fetch(`/api/places/${encodeURIComponent(placeId)}/photos`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ author, caption, dataUrl }),
+      });
+      if (!res.ok) throw new Error("No API");
+    } catch {
+      const key = `pawmap_hk_photos_${placeId}`;
+      const localPhotos = JSON.parse(localStorage.getItem(key) || "[]");
+      localPhotos.unshift({
+        id: `pho-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        placeId,
+        author: author || "熱心主人",
+        caption: caption || "",
+        dataUrl,
+        createdAt: new Date().toISOString().slice(0, 16).replace("T", " "),
+      });
+      localStorage.setItem(key, JSON.stringify(localPhotos.slice(0, 12)));
+    }
+  }
+
+  async function loadPhotos(placeId) {
+    const gridEl = document.getElementById("photosGrid");
+    if (!gridEl) return;
+    let photos = [];
+    try {
+      const res = await fetch(`/api/places/${encodeURIComponent(placeId)}/photos`);
+      if (!res.ok) throw new Error("No API");
+      const data = await res.json();
+      photos = data.photos || [];
+    } catch {
+      photos = JSON.parse(localStorage.getItem(`pawmap_hk_photos_${placeId}`) || "[]");
+    }
+
+    if (photos.length === 0) {
+      gridEl.innerHTML = `<p style="font-size:12px;color:var(--text-muted);margin:0;grid-column:1/-1;">暫時未有實拍相片，歡迎按右上角「上載相片」分享現場環境。</p>`;
+      return;
+    }
+
+    gridEl.innerHTML = photos
+      .map(
+        (ph, idx) => `
+        <button class="photo-thumb" type="button" data-photo-idx="${idx}" aria-label="放大相片">
+          <img src="${ph.dataUrl}" alt="${escapeHtml(ph.caption || "實拍相片")}" loading="lazy" />
+          ${ph.caption ? `<span class="photo-thumb-cap">${escapeHtml(ph.caption)}</span>` : ""}
+        </button>
+      `
+      )
+      .join("");
+
+    gridEl.querySelectorAll("[data-photo-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ph = photos[Number(btn.dataset.photoIdx)];
+        if (ph) {
+          const cap = [ph.caption, ph.author ? `由 ${ph.author} 上載` : ""].filter(Boolean).join(" · ");
+          openLightbox(ph.dataUrl, cap);
+        }
+      });
+    });
   }
 
   async function loadComments(placeId) {
@@ -1101,6 +1248,16 @@
           return;
         }
         state.places.unshift(data.place);
+        const photoInput = document.getElementById("submitPhotosInput");
+        const files = [...(photoInput?.files || [])].slice(0, 4);
+        for (const file of files) {
+          try {
+            const dataUrl = await compressImageFile(file);
+            await savePhotoForPlace(data.place.id, "報料主人", "", dataUrl);
+          } catch {
+            // Skip invalid image
+          }
+        }
         submitForm.reset();
         closeModal("submitModal");
         render();
@@ -1140,6 +1297,16 @@
         localAdded.unshift(newPlace);
         localStorage.setItem("pawmap_hk_local_places", JSON.stringify(localAdded));
         state.places.unshift(newPlace);
+        const photoInput = document.getElementById("submitPhotosInput");
+        const files = [...(photoInput?.files || [])].slice(0, 4);
+        for (const file of files) {
+          try {
+            const dataUrl = await compressImageFile(file);
+            await savePhotoForPlace(newPlace.id, "報料主人", "", dataUrl);
+          } catch {
+            // Skip invalid image
+          }
+        }
         submitForm.reset();
         closeModal("submitModal");
         render();

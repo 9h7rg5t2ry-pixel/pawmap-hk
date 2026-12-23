@@ -67,6 +67,20 @@ def init_db():
             """
         )
         conn.execute("CREATE INDEX IF NOT EXISTS idx_comments_place ON comments(place_id);")
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS photos (
+                id TEXT PRIMARY KEY,
+                place_id TEXT NOT NULL,
+                author TEXT NOT NULL,
+                caption TEXT DEFAULT '',
+                data_url TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (place_id) REFERENCES places(id) ON DELETE CASCADE
+            )
+            """
+        )
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_photos_place ON photos(place_id);")
 
         count = conn.execute("SELECT COUNT(*) FROM places").fetchone()[0]
         if count == 0 and DATA_FILE.exists():
@@ -243,3 +257,43 @@ def add_comment(place_id, author, content):
         )
         conn.commit()
     return comment
+
+
+def list_photos(place_id):
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT id, place_id, author, caption, data_url, created_at FROM photos WHERE place_id = ? ORDER BY created_at DESC",
+            (place_id,),
+        ).fetchall()
+        return [
+            {
+                "id": r["id"],
+                "placeId": r["place_id"],
+                "author": r["author"],
+                "caption": r["caption"],
+                "dataUrl": r["data_url"],
+                "createdAt": r["created_at"],
+            }
+            for r in rows
+        ]
+
+
+def add_photo(place_id, author, caption, data_url):
+    photo = {
+        "id": f"pho-{uuid.uuid4().hex[:8]}",
+        "placeId": place_id,
+        "author": author.strip() or "熱心主人",
+        "caption": caption.strip(),
+        "dataUrl": data_url,
+        "createdAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    }
+    with _connect() as conn:
+        exists = conn.execute("SELECT 1 FROM places WHERE id = ?", (place_id,)).fetchone()
+        if not exists:
+            return None
+        conn.execute(
+            "INSERT INTO photos (id, place_id, author, caption, data_url, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+            (photo["id"], photo["placeId"], photo["author"], photo["caption"], photo["dataUrl"], photo["createdAt"]),
+        )
+        conn.commit()
+    return photo

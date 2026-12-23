@@ -284,6 +284,11 @@
           <textarea name="facilitiesNote" rows="2" placeholder="例如：附近有咪錶位，設有寵物升降機及飲水站。"></textarea>
         </label>
 
+        <label>
+          <span>現場實拍相片（選填，可選多張）</span>
+          <input id="submitPhotosInput" type="file" accept="image/*" multiple class="file-input-clean" />
+        </label>
+
         <div class="form-actions">
           <button type="button" class="btn btn-outline" data-close="submitModal">取消</button>
           <button type="submit" class="btn btn-primary">提交報料</button>
@@ -322,6 +327,21 @@
           <p>普通市區的士司機有權酌情接載（或需另收動物附加費），建議使用有「寵物友善」標記嘅 Call 車選項（如 Uber Pet、GoGoVan 寵物接送或專屬 Pet Taxi）。</p>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="相片預覽">
+    <div class="modal-backdrop" data-close="lightboxModal"></div>
+    <div class="lightbox-card">
+      <button class="modal-close lightbox-close" data-close="lightboxModal" aria-label="關閉">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img id="lightboxImg" src="" alt="實拍相片" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
     </div>
   </div>
 
